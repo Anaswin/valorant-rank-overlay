@@ -98,6 +98,354 @@ body.theme-quiet #w:before{content:"";position:absolute;inset:0;z-index:1;pointe
   background:radial-gradient(120% 140% at 50% 45%,transparent 58%,rgba(3,6,10,.6) 100%)}
 body.theme-quiet .acc{display:none}
 body.theme-quiet #edgepulse{border-radius:11px}
+
+/* glass: frosted translucent pane, circular orbiting medallion, pill RR bar, floating stat pills */
+body.theme-glass #w{
+  --bg:rgba(14,23,38,.70);--sheen:rgba(255,255,255,.10);
+  --ink:#f4f9ff;--ink2:#b9d0e6;--ink3:#eef6ff;--sub:#cde2f5;--mute:#718da8;
+  --accent:#6ee7ff;--accentline:rgba(110,231,255,.45);
+  --tileborder:rgba(140,225,255,.35);--tile1:rgba(110,231,255,.18);--tile2:rgba(10,18,30,.75);--tileline:transparent;
+  --good:#7ef9c9;--goodDim:#6ee7ff;--up:#7ef9c9;--bad:#ff8596;
+  --goodglow:rgba(126,249,201,.28);--badglow:rgba(255,133,150,.28);
+  --goodring:rgba(126,249,201,.65);--badring:rgba(255,133,150,.65);
+  --track:rgba(255,255,255,.14);--dim:#07101c;--sweep:rgba(126,249,201,.20);--flare:rgba(110,231,255,.45);
+  --glow:rgba(110,231,255,.14);--scan:rgba(126,249,201,.08);--badflash:rgba(255,90,115,.45);
+  --msg:#ffc4cc;--scrim:rgba(14,23,38,.62);--wordshadow:rgba(4,10,20,.75);
+  clip-path:none;border-radius:14px;
+  backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(150,220,255,.26);
+}
+body.theme-glass #w:before{
+  content:"";position:absolute;inset:-40% -60%;z-index:4;pointer-events:none;
+  background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.15) 50%,transparent 58%);
+  transform:translateX(-45%);animation:glassSheen 8s ease-in-out infinite;
+}
+body.theme-glass .acc{display:none}
+body.theme-glass .bars{right:12px;top:11px;width:14px;height:6px}
+body.theme-glass .bars:before,body.theme-glass .bars:after{
+  width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:1;
+  box-shadow:0 0 6px var(--accent);animation:glassDot 2.2s ease-in-out infinite;
+}
+body.theme-glass .bars:after{background:var(--good);box-shadow:0 0 6px var(--good);animation-delay:1.1s}
+body.theme-glass #tile{top:15px;border-radius:50%;box-shadow:inset 0 0 16px rgba(110,231,255,.14)}
+body.theme-glass #tile:after{
+  content:"";position:absolute;inset:4px;border-radius:50%;pointer-events:none;
+  border:1px dashed rgba(110,231,255,.45);animation:spinSlow 18s linear infinite;
+}
+body.theme-glass #tile i{display:none}
+body.theme-glass #hdr{margin-top:15px}
+body.theme-glass #rating{margin-top:9px}
+body.theme-glass .bar{height:6px;border-radius:999px}
+body.theme-glass #fill{
+  border-radius:999px;
+  background:linear-gradient(90deg,#4fd1ff 0%,#7ef9c9 50%,#4fd1ff 100%);
+  background-size:200% 100%;animation:shimmerGrad 4s linear infinite;
+}
+body.theme-glass #stats{bottom:15px}
+body.theme-glass .stat{
+  opacity:1;color:var(--ink2);background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.11);border-radius:8px;padding:2px 10px;
+}
+body.theme-glass #msg{bottom:1px}
+body.theme-glass #edgepulse{border-radius:13px}
+
+/* hud: 4-corner chamfer, blueprint grid, rotating radar bay, 10-segment tactical gauge */
+body.theme-hud #w{
+  --bg:#070d12;--sheen:rgba(56,242,255,.04);
+  --ink:#eafaff;--ink2:#8eb3c4;--ink3:#d4f4ff;--sub:#9fe6f5;--mute:#456878;
+  --accent:#38f2ff;--accentline:rgba(56,242,255,.42);
+  --tileborder:rgba(56,242,255,.4);--tile1:rgba(56,242,255,.14);--tile2:#061017;--tileline:rgba(56,242,255,.15);
+  --good:#5ff2c8;--goodDim:#38f2ff;--up:#5ff2c8;--bad:#ff8090;
+  --goodglow:rgba(95,242,200,.24);--badglow:rgba(255,128,144,.26);
+  --goodring:rgba(56,242,255,.65);--badring:rgba(255,77,94,.65);
+  --track:rgba(56,242,255,.14);--dim:#03080d;--sweep:rgba(56,242,255,.18);--flare:rgba(56,242,255,.42);
+  --glow:rgba(56,242,255,.14);--scan:rgba(56,242,255,.12);--badflash:rgba(255,60,80,.45);
+  --msg:#ffb8c2;--scrim:rgba(7,13,18,.68);--wordshadow:rgba(2,7,12,.85);
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);
+  box-shadow:inset 0 0 0 1px rgba(56,242,255,.22);
+}
+body.theme-hud #w:before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:linear-gradient(rgba(56,242,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,242,255,.05) 1px,transparent 1px);
+  background-size:16px 16px;animation:hudGrid 5s ease-in-out infinite alternate;
+}
+body.theme-hud .acc{animation:reticlePulse 3.2s ease-in-out infinite}
+body.theme-hud .bars{right:12px;top:10px;width:22px;height:8px}
+body.theme-hud .bars:before{
+  left:0;top:1px;width:6px;height:6px;border-radius:50%;
+  background:var(--good);opacity:1;box-shadow:0 0 8px var(--good);
+  animation:beaconBlink 1.8s ease-in-out infinite;
+}
+body.theme-hud .bars:after{left:10px;right:auto;top:3px;width:12px;height:2px;background:var(--accent);opacity:.6}
+body.theme-hud #tile{
+  border:0;border-radius:0;box-shadow:inset 0 0 0 1px rgba(56,242,255,.35);
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+}
+body.theme-hud #tile:before{
+  content:"";position:absolute;inset:-22%;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0deg,rgba(56,242,255,.22) 42deg,transparent 78deg);
+  animation:spinSlow 4.5s linear infinite;
+}
+body.theme-hud.win #tile:before,body.theme-hud.loss #tile:before,body.theme-hud.tier #tile:before{animation-duration:1.1s}
+body.theme-hud .bar{height:7px;position:relative}
+body.theme-hud .bar:after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 2px),var(--bg) calc(10% - 2px),var(--bg) 10%);
+}
+body.theme-hud #fill{background:linear-gradient(90deg,#22d3ee,#5ff2c8);animation:none}
+body.theme-hud #stats{bottom:12px;border-top:1px solid rgba(56,242,255,.16);padding-top:6px}
+body.theme-hud .stat{opacity:1;color:var(--ink2)}
+
+/* arcade: CRT scanlines, double pixel bezel, stepped block bar, bobbing rank icon */
+body.theme-arcade #w{
+  --bg:#120b1e;--sheen:rgba(255,79,216,.06);
+  --ink:#fff5ff;--ink2:#c3b2e3;--ink3:#f3e8ff;--sub:#e6d4ff;--mute:#78649c;
+  --accent:#ff4fd8;--accentline:rgba(255,79,216,.55);
+  --tileborder:#ff4fd8;--tile1:#2b1548;--tile2:#160b26;--tileline:rgba(77,255,184,.18);
+  --good:#4dffb8;--goodDim:#4dffb8;--up:#4dffb8;--bad:#ff8093;
+  --goodglow:rgba(77,255,184,.28);--badglow:rgba(255,128,147,.28);
+  --goodring:rgba(77,255,184,.7);--badring:rgba(255,79,110,.7);
+  --track:#261640;--dim:#090412;--sweep:rgba(77,255,184,.18);--flare:rgba(255,79,216,.45);
+  --glow:rgba(255,79,216,.16);--scan:rgba(77,255,184,.13);--badflash:rgba(255,50,90,.45);
+  --msg:#ffbfd0;--scrim:rgba(22,11,38,.75);--wordshadow:rgba(9,4,18,.9);
+  clip-path:none;border-radius:0;border:2px solid #ff4fd8;
+  box-shadow:inset 0 0 0 2px #120b1e,inset 0 0 0 4px rgba(77,255,184,.5),0 0 18px rgba(255,79,216,.20);
+}
+body.theme-arcade #w:before{
+  content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);
+}
+body.theme-arcade .acc{display:none}
+body.theme-arcade .bars{right:11px;top:10px;width:12px;height:6px}
+body.theme-arcade .bars:before,body.theme-arcade .bars:after{
+  width:4px;height:6px;opacity:1;background:#4dffb8;animation:ledBlink 1.1s steps(2,end) infinite;
+}
+body.theme-arcade .bars:after{background:#ff4fd8;animation-delay:.55s}
+body.theme-arcade #tile{top:14px;border-radius:0;border:2px solid rgba(255,79,216,.75);box-shadow:inset 0 0 0 2px rgba(77,255,184,.22)}
+body.theme-arcade #tile img{animation:arcadeBob 2.4s steps(4,end) infinite}
+body.theme-arcade #hdr{margin-top:13px}
+body.theme-arcade #rank,body.theme-arcade #rrnum{text-shadow:2px 2px 0 rgba(255,79,216,.35),0 0 12px rgba(77,255,184,.25)}
+body.theme-arcade #rating{margin-top:8px}
+body.theme-arcade .bar{margin-top:5px;height:7px;padding:1px;border:1px solid rgba(255,79,216,.55)}
+body.theme-arcade #fill{
+  background:repeating-linear-gradient(90deg,#4dffb8 0 14px,transparent 14px 17px);
+  animation:arcadePulse 1.6s steps(2,end) infinite;
+}
+body.theme-arcade #stats{bottom:14px}
+body.theme-arcade .stat{
+  opacity:1;color:var(--ink2);background:rgba(36,19,61,.78);
+  border:1px solid rgba(255,79,216,.38);border-top:2px solid #4dffb8;padding:2px 9px;
+}
+body.theme-arcade #msg{bottom:1px}
+body.theme-arcade #edgepulse{border-radius:0}
+body.theme-arcade.win #w,body.theme-arcade.tier #w{border-color:#4dffb8}
+body.theme-arcade.loss #w{border-color:#ff4d5e}
+
+/* ribbon: VCT broadcast slash, unboxed emblem with pulsing diamond, animated kinetic stripes, skewed gold gauge */
+body.theme-ribbon #w{
+  --bg:#101319;--sheen:rgba(255,255,255,.035);
+  --ink:#f5f7fa;--ink2:#b9c0cc;--ink3:#eaeff5;--sub:#d7dee8;--mute:#646f80;
+  --accent:#ff4655;--accentline:rgba(255,70,85,.5);
+  --tileborder:transparent;--tile1:transparent;--tile2:transparent;--tileline:transparent;
+  --good:#f6c95b;--goodDim:#f6c95b;--up:#6ef7b2;--bad:#ff8592;
+  --goodglow:rgba(246,201,91,.24);--badglow:rgba(255,133,146,.24);
+  --goodring:rgba(110,247,178,.6);--badring:rgba(255,70,85,.65);
+  --track:rgba(255,255,255,.12);--dim:#07090d;--sweep:rgba(246,201,91,.16);--flare:rgba(246,201,91,.42);
+  --glow:rgba(246,201,91,.12);--scan:rgba(246,201,91,.09);--badflash:rgba(255,70,85,.45);
+  --msg:#ffb8c0;--scrim:rgba(16,19,25,.66);--wordshadow:rgba(0,0,0,.85);
+  clip-path:none;border-radius:4px;border-left:4px solid var(--accent);
+  background:linear-gradient(108deg,#1c212c 0 31%,#101319 31.3% 100%);
+  box-shadow:0 2px 14px rgba(0,0,0,.45);
+}
+body.theme-ribbon #w:before{
+  content:"";position:absolute;left:0;top:0;width:calc(100% + 24px);height:3px;z-index:5;pointer-events:none;
+  background:repeating-linear-gradient(-45deg,var(--accent) 0 8px,transparent 8px 16px);
+  animation:stripeMove 1.4s linear infinite;opacity:.9;
+}
+body.theme-ribbon.win #w:before,body.theme-ribbon.loss #w:before,body.theme-ribbon.tier #w:before{animation-duration:.45s}
+body.theme-ribbon .acc{display:none}
+body.theme-ribbon .bars{right:11px;top:11px;width:14px;height:8px}
+body.theme-ribbon .bars:before,body.theme-ribbon .bars:after{
+  width:5px;height:7px;background:var(--good);transform:skewX(-20deg);
+  animation:ribbonBars 1.6s ease-in-out infinite;
+}
+body.theme-ribbon .bars:after{animation-delay:.3s;background:var(--accent)}
+body.theme-ribbon #tile{border:0;border-radius:0;background:transparent}
+body.theme-ribbon #tile:before{
+  content:"";position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;
+  border:1px solid rgba(246,201,91,.38);background:rgba(246,201,91,.04);
+  transform:rotate(45deg);animation:ribbonDiamond 4s ease-in-out infinite;pointer-events:none;
+}
+body.theme-ribbon.tier #tile:before{animation-duration:1.2s}
+body.theme-ribbon #tile i{display:none}
+body.theme-ribbon .bar{height:6px;transform:skewX(-18deg)}
+body.theme-ribbon #fill{
+  background:linear-gradient(90deg,#e5a93b 0%,#ffe596 50%,#e5a93b 100%);
+  background-size:200% 100%;animation:shimmerGrad 2.8s linear infinite;
+}
+body.theme-ribbon:not(.p-frame):not(.no-panel) #stats{
+  left:4px;right:0;bottom:0;padding:6px 18px 11px 15px;
+  background:rgba(255,255,255,.035);border-top:1px solid rgba(255,255,255,.10);
+}
+body.theme-ribbon .stat{opacity:1;color:var(--ink2)}
+body.theme-ribbon #msg{z-index:4}
+body.theme-ribbon #edgepulse{border-radius:4px}
+
+/* dossier: warm classified file with dog-ear corner, pinned portrait, ledger bar, stamp word */
+body.theme-dossier #w{
+  --bg:#e9e2d0;--sheen:rgba(255,255,255,.18);
+  --ink:#18181b;--ink2:#4a4842;--ink3:#18181b;--sub:#383630;--mute:#7a7467;
+  --accent:#c81e2b;--accentline:rgba(200,30,43,.55);
+  --tileborder:#2b2a27;--tile1:#ded5c0;--tile2:#cfc4ab;--tileline:rgba(24,24,27,.10);
+  --good:#156d3f;--goodDim:#156d3f;--up:#156d3f;--bad:#b81422;
+  --goodglow:rgba(21,109,63,.22);--badglow:rgba(184,20,34,.22);
+  --goodring:rgba(21,109,63,.6);--badring:rgba(184,20,34,.6);
+  --track:#cfc5ae;--dim:#ebe4d3;--sweep:rgba(21,109,63,.12);--flare:rgba(200,30,43,.22);
+  --glow:rgba(200,30,43,.06);--scan:rgba(24,24,27,.05);--badflash:rgba(184,20,34,.32);
+  --msg:#7a0c16;--scrim:rgba(233,226,208,.85);--wordshadow:rgba(255,255,255,.9);
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);
+  box-shadow:inset 0 0 0 1px rgba(24,24,27,.22),0 2px 10px rgba(0,0,0,.22);
+}
+body.theme-dossier #w:before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(225deg,#c9c0aa 0 15px,rgba(24,24,27,.16) 15px 17px,transparent 17px),
+    repeating-linear-gradient(0deg,transparent 0 23px,rgba(24,24,27,.045) 23px 24px);
+}
+body.theme-dossier .acc{display:none}
+body.theme-dossier .bars{right:26px;top:10px;width:14px;height:8px}
+body.theme-dossier .bars:before{
+  width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.9;
+  animation:beaconBlink 2.4s ease-in-out infinite;
+}
+body.theme-dossier .bars:after{display:none}
+body.theme-dossier #tile{
+  border-radius:2px;border:2px solid #2b2a27;
+  box-shadow:2px 3px 0 rgba(24,24,27,.18);overflow:visible;
+}
+body.theme-dossier #tile:before{
+  content:"";position:absolute;left:8px;top:-4px;width:18px;height:6px;z-index:4;
+  background:var(--accent);border-radius:1px;box-shadow:0 1px 2px rgba(0,0,0,.25);
+}
+body.theme-dossier .bar{height:6px;border:1px solid #2b2a27;padding:1px}
+body.theme-dossier #stats{bottom:12px;border-top:1px dashed rgba(24,24,27,.28);padding-top:6px}
+body.theme-dossier .stat{opacity:1;color:var(--ink2)}
+body.theme-dossier.win #word,body.theme-dossier.loss #word{animation:dossierStamp 1.5s cubic-bezier(.15,.9,.2,1)}
+
+/* orb: floating dual-capsule split (no outer box), orbiting rank orb + animated energy bridge */
+body.theme-orb #w{
+  --bg:transparent;--sheen:transparent;
+  --ink:#f4f8fc;--ink2:#a8bacd;--ink3:#e8f0f8;--sub:#cbd8e6;--mute:#5f7287;
+  --accent:#ff4655;--accentline:rgba(255,70,85,.5);
+  --tileborder:rgba(255,255,255,.16);--tile1:#1d2838;--tile2:#0b1018;--tileline:transparent;
+  --good:#5ff2c8;--goodDim:#5ff2c8;--up:#5ff2c8;--bad:#ff8090;
+  --goodglow:rgba(95,242,200,.28);--badglow:rgba(255,128,144,.28);
+  --goodring:rgba(95,242,200,.65);--badring:rgba(255,77,94,.65);
+  --track:rgba(255,255,255,.14);--dim:#060a10;--sweep:rgba(95,242,200,.18);--flare:rgba(95,242,200,.45);
+  --glow:transparent;--scan:transparent;--badflash:rgba(255,60,80,.4);
+  --msg:#ffb8c2;--scrim:rgba(11,16,24,.84);--wordshadow:rgba(2,6,12,.9);
+  clip-path:none;border-radius:0;background:transparent;box-shadow:none;overflow:visible;
+}
+body.theme-orb #w:after,body.theme-orb .acc,body.theme-orb .bars,body.theme-orb #glow,body.theme-orb #scan{display:none}
+body.theme-orb #w:before{
+  content:"";position:absolute;left:106px;top:61px;width:20px;height:2px;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,var(--accent),var(--good));
+  box-shadow:0 0 8px var(--good);animation:orbBridge 2.2s ease-in-out infinite;
+}
+body.theme-orb.win #w:before,body.theme-orb.tier #w:before{animation-duration:.8s}
+body.theme-orb #tile{
+  top:14px;border-radius:50%;border:2px solid var(--accent);
+  box-shadow:0 0 20px rgba(95,242,200,.18),inset 0 0 14px rgba(255,70,85,.18);
+  animation:orbFloat 4s ease-in-out infinite;
+}
+body.theme-orb #tile:after{
+  content:"";position:absolute;inset:4px;border-radius:50%;pointer-events:none;
+  border:2px solid transparent;border-top-color:var(--good);border-right-color:var(--accent);
+  animation:spinSlow 5s linear infinite;
+}
+body.theme-orb #tile i{display:none}
+body.theme-orb #body{
+  left:122px;right:6px;top:8px;padding:6px 14px 8px;border-radius:14px;
+  background:rgba(11,16,24,.84);border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 6px 20px rgba(0,0,0,.45);
+}
+body.theme-orb #hdr{margin-top:0}
+body.theme-orb #rating{margin-top:5px}
+body.theme-orb .bar{margin-top:5px;height:5px;border-radius:999px}
+body.theme-orb #fill{border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--good))}
+body.theme-orb #stats{bottom:15px}
+body.theme-orb .stat{
+  opacity:1;color:var(--ink2);background:rgba(11,16,24,.84);
+  border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:2px 10px;
+}
+body.theme-orb #msg{bottom:1px}
+body.theme-orb #edgepulse{border-radius:14px}
+
+/* chroma: holographic collector card with animated 2px iridescent perimeter & foil sheen */
+body.theme-chroma #w{
+  --bg:#0b0d13;--sheen:rgba(255,255,255,.04);
+  --ink:#f7f8fc;--ink2:#b8bed1;--ink3:#eef0f8;--sub:#d7dcf0;--mute:#68708a;
+  --accent:#c084fc;--accentline:rgba(192,132,252,.55);
+  --tileborder:rgba(192,132,252,.45);--tile1:#191429;--tile2:#0d0e17;--tileline:rgba(94,252,232,.14);
+  --good:#5efce8;--goodDim:#5efce8;--up:#5efce8;--bad:#ff7e9d;
+  --goodglow:rgba(94,252,232,.26);--badglow:rgba(255,126,157,.26);
+  --goodring:rgba(94,252,232,.65);--badring:rgba(255,126,157,.65);
+  --track:rgba(255,255,255,.12);--dim:#05060a;--sweep:rgba(192,132,252,.20);--flare:rgba(94,252,232,.42);
+  --glow:rgba(192,132,252,.14);--scan:rgba(94,252,232,.10);--badflash:rgba(255,90,130,.45);
+  --msg:#ffbfd0;--scrim:rgba(11,13,19,.72);--wordshadow:rgba(4,5,10,.88);
+  clip-path:none;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.45);
+}
+body.theme-chroma #w:before{
+  content:"";position:absolute;inset:0;padding:2px;border-radius:10px;z-index:5;pointer-events:none;
+  background:linear-gradient(120deg,#ff4fd8,#5efce8,#ffd24a,#8b5cf6,#ff4fd8);
+  background-size:300% 300%;animation:chromaFlow 4s ease infinite;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+body.theme-chroma.win #w:before,body.theme-chroma.loss #w:before,body.theme-chroma.tier #w:before{animation-duration:1s}
+body.theme-chroma #w:after{
+  background:linear-gradient(125deg,transparent 30%,rgba(192,132,252,.11) 46%,rgba(94,252,232,.11) 54%,transparent 70%);
+  transform:translateX(-60%);animation:glassSheen 7s ease-in-out infinite;
+}
+body.theme-chroma .acc{display:none}
+body.theme-chroma .bars{right:12px;top:11px;width:14px;height:8px}
+body.theme-chroma .bars:before,body.theme-chroma .bars:after{
+  width:5px;height:5px;top:1px;transform:rotate(45deg);
+  background:var(--good);opacity:.9;animation:glassDot 2s ease-in-out infinite;
+}
+body.theme-chroma .bars:after{background:var(--accent);animation-delay:1s}
+body.theme-chroma #tile{border-radius:6px;box-shadow:0 0 14px rgba(94,252,232,.14)}
+body.theme-chroma .bar{height:5px;border-radius:999px}
+body.theme-chroma #fill{
+  border-radius:999px;
+  background:linear-gradient(90deg,#ff4fd8 0%,#5efce8 50%,#ff4fd8 100%);
+  background-size:200% 100%;animation:shimmerGrad 3.5s linear infinite;
+}
+body.theme-chroma .stat{opacity:1;color:var(--ink2)}
+body.theme-chroma #edgepulse{border-radius:9px}
+
+@keyframes glassSheen{0%,55%{transform:translateX(-45%);opacity:0}65%{opacity:1}88%,100%{transform:translateX(45%);opacity:0}}
+@keyframes glassDot{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes shimmerGrad{0%{background-position:0% 0}100%{background-position:200% 0}}
+@keyframes hudGrid{from{opacity:.55}to{opacity:1}}
+@keyframes reticlePulse{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes beaconBlink{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes ledBlink{0%,49%{opacity:.25}50%,100%{opacity:1}}
+@keyframes arcadeBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes arcadePulse{0%,49%{opacity:1}50%,100%{opacity:.78}}
+@keyframes stripeMove{from{transform:translateX(0)}to{transform:translateX(-22.627px)}}
+@keyframes ribbonBars{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes ribbonDiamond{0%,100%{transform:rotate(45deg) scale(.94);opacity:.55}50%{transform:rotate(45deg) scale(1.03);opacity:.95}}
+@keyframes dossierStamp{
+  0%{opacity:0;transform:scale(1.65) rotate(-4deg)}
+  16%{opacity:1;transform:scale(1) rotate(-2deg)}
+  70%{opacity:1;transform:scale(1) rotate(-2deg)}
+  100%{opacity:0;transform:scale(1.06) rotate(-2deg)}
+}
+@keyframes orbBridge{0%,100%{opacity:.45;transform:scaleX(.85)}50%{opacity:1;transform:scaleX(1.05)}}
+@keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes chromaFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 /* the loss number sits at 75% opacity, so the shipped red lands under 4.5:1 on the darker new panels. dark is untouched; the three dark-family themes get a lighter red for that number only. */
 body.theme-mono #last.down,body.theme-tier #last.down,body.theme-quiet #last.down{color:#ff8a96}
 /* frame and no-panel have no panel behind them, so the panel chrome (edge, letterhead line, vignette) is off there.
@@ -112,14 +460,16 @@ body.theme-tier.p-frame #w{border-color:transparent}
 .acc.tl{left:0;top:0}
 .acc.br{right:0;bottom:0}
 /* two small pause bars, top right, same red at 75% */
-.bars{position:absolute;right:9px;top:8px;width:9px;height:9px;z-index:3}
+.bars{position:absolute;right:9px;top:8px;width:9px;height:9px;z-index:3;animation:barsPulse 4s ease-in-out infinite}
+body.theme-mono .bars,body.theme-light .bars{animation:none}
 .bars:before,.bars:after{content:"";position:absolute;top:0;width:3.2px;height:9px;background:var(--accent);opacity:.75}
 .bars:before{left:0}.bars:after{right:0}
 /* emblem tile */
 #tile{position:absolute;left:15px;top:20px;width:94px;height:94px;border:1px solid var(--tileborder);border-radius:5px;
    background:radial-gradient(circle at 50% 46%,var(--tile1),var(--tile2) 75%);overflow:hidden;z-index:2}
-#tile img{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;object-fit:contain;opacity:0;transition:opacity .4s ease}
-#tile.on img{opacity:1}
+#tile img{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;object-fit:contain;opacity:0;transform:scale(.92);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+#tile.on img{opacity:1;transform:scale(1);animation:emblemBreathe 5.5s ease-in-out infinite}
+body.theme-mono #tile.on img{animation:none}
 #tile i{position:absolute;background:var(--tileline);height:1px;width:58px;transform:rotate(-45deg)}
 #tile i.d1{left:-10px;top:24px}
 #tile i.d2{right:-10px;bottom:20px}
@@ -140,7 +490,8 @@ body.theme-tier.p-frame #w{border-color:transparent}
 #rval b{font-size:19px;font-weight:700;color:var(--good)}
 #rval i{font-style:normal;font-size:13px;color:var(--ink3)}
 .bar{margin-top:6px;height:4px;background:var(--track);overflow:hidden}
-#fill{height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:var(--goodDim);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+#fill{height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,var(--goodDim) 0%,var(--good) 50%,var(--goodDim) 100%);background-size:200% 100%;animation:shimmerGrad 5.5s linear infinite;transition:transform .65s cubic-bezier(.22,1,.36,1)}
+body.theme-mono #fill{background:var(--goodDim);animation:none}
 #stats{position:absolute;left:15px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;z-index:2}
 .stat{font-size:13px;opacity:.75;line-height:1.15;white-space:nowrap}
 .stat b{display:block;font-size:22px;opacity:1;line-height:1.15;letter-spacing:0}
@@ -196,16 +547,30 @@ body.theme-tier.p-frame #w{border-color:transparent}
 #stats .stat:nth-child(3){animation-delay:.60s}
 
 /* the RR bar has two jobs: it fills on data, and it draws in on load. Keep them on separate elements. */
-#fill{animation:none}
+body.settled #w,body.settled #rank{animation:none}
 /* win: a green sweep across the card, the numbers pop, the emblem flares. ~1s, then still. */
 .win #sweep{animation:sweep .95s cubic-bezier(.25,.6,.2,1)}
+.win #barflash{animation:barflash .9s ease-out}
 .win #last{animation:popUp .95s cubic-bezier(.2,.8,.2,1)}
 .win #wl{animation:popNum .8s cubic-bezier(.2,.8,.2,1)}
+.win #rrnum{animation:popNum .9s cubic-bezier(.2,.8,.2,1)}
+.win #rank{animation:rankNudge .85s cubic-bezier(.2,.8,.2,1)}
+.win #tile.on img{animation:winEmblem 1s cubic-bezier(.2,.8,.2,1)}
+body.theme-arcade.win #tile.on img{animation:arcadeBob 1.1s steps(4,end) infinite}
 .win #flare{animation:flare .95s ease-out}
 .win #edgepulse{--ec:var(--goodring);animation:edgepulse .95s ease-out}
 /* the word carries the moment: the card dims behind it and the sweep and ring stay quiet underneath */
 .win #dim,.loss #dim{animation:dimWord 1.5s ease-out}
 .win #word,.loss #word{animation:wordHit 1.5s cubic-bezier(.2,.9,.25,1)}
+@keyframes barsPulse{0%,100%{opacity:.85}50%{opacity:1}}
+@keyframes emblemBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@keyframes barflash{0%{opacity:0}18%{opacity:.12}100%{opacity:0}}
+@keyframes redflash{0%{opacity:0}18%{opacity:.48}100%{opacity:0}}
+@keyframes rankNudge{0%,100%{transform:translateY(0)}25%{transform:translateY(-1.5px)}}
+@keyframes winEmblem{0%,100%{transform:scale(1)}28%{transform:scale(1.09)}65%{transform:scale(.99)}}
+@keyframes lossEmblem{0%,100%{transform:scale(1);opacity:1}22%{transform:scale(.93);opacity:.72}}
+@keyframes rankPromote{0%{opacity:0;transform:translateY(6px) scale(.97)}35%{opacity:1;transform:translateY(-1px) scale(1.01)}100%{opacity:1;transform:none}}
+@keyframes emblemPromote{0%{transform:scale(.78);opacity:.6}42%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:1}}
 @keyframes wordHit{0%{opacity:0;transform:scale(1.30)}15%{opacity:1;transform:scale(1)}66%{opacity:1;transform:scale(1)}86%{opacity:0;transform:scale(1.05) translateY(-5px)}100%{opacity:0;transform:scale(1.05) translateY(-5px)}}
 @keyframes dimWord{0%{opacity:0}15%{opacity:.85}66%{opacity:.85}86%{opacity:0}100%{opacity:0}}
 @keyframes sweep{0%{opacity:0;transform:translateX(-110%)}12%{opacity:1}70%{opacity:.7}100%{opacity:0;transform:translateX(110%)}}
@@ -215,15 +580,29 @@ body.theme-tier.p-frame #w{border-color:transparent}
 @keyframes edgepulse{0%{opacity:0;transform:scale(.99)}16%{opacity:.9}100%{opacity:0;transform:scale(1.006)}}
 /* loss: the card dims and shakes, a red ring pulses round the edges, the change drops in red. ~1s. */
 .loss #w{animation:shake .8s cubic-bezier(.36,.07,.19,.97)}
+.loss #redflash{animation:redflash 1s ease-out}
 .loss #edgepulse{animation:edgepulse 1s ease-out}
 .loss #last{animation:popDrop .95s cubic-bezier(.4,0,.6,1)}
+.loss #rrnum{animation:popDrop .95s cubic-bezier(.4,0,.6,1)}
+.loss #wl{animation:popDrop .85s cubic-bezier(.4,0,.6,1)}
+.loss #tile.on img{animation:lossEmblem .95s ease-out}
+body.theme-arcade.loss #tile.on img{animation:arcadeBob 2.4s steps(4,end) infinite}
 @keyframes shake{0%,100%{transform:translateX(0)}10%{transform:translateX(-5px)}22%{transform:translateX(4px)}34%{transform:translateX(-3px)}46%{transform:translateX(2px)}58%{transform:translateX(-1px)}70%,100%{transform:translateX(0)}}
 @keyframes popDrop{0%{transform:translateY(-4px) scale(.85);opacity:.15}24%{transform:none;opacity:1}100%{transform:none;opacity:1}}
 /* tier change */
 .tier #burst{animation:burst 1.5s cubic-bezier(.15,.7,.2,1) forwards}
 .tier #wash{animation:wash 1.5s ease-out}
+.tier #barflash{animation:barflash 1s ease-out}
+.tier #sweep{animation:sweep 1.1s cubic-bezier(.25,.6,.2,1)}
+.tier #flare{animation:flare 1.1s ease-out}
+.tier #edgepulse{--ec:var(--goodring);animation:edgepulse 1.15s ease-out}
 .tier #w{animation:zoom .7s cubic-bezier(.2,.8,.2,1)}
-.tier #hdr em{animation:hdrflash 2.6s ease-out}
+.tier #rank{animation:rankPromote .95s cubic-bezier(.2,.8,.2,1)}
+.tier #tile.on img{animation:emblemPromote 1.05s cubic-bezier(.18,.88,.32,1)}
+body.theme-arcade.tier #tile.on img{animation:arcadeBob 1.1s steps(4,end) infinite}
+.tier #rrnum{animation:popNum .9s cubic-bezier(.2,.8,.2,1)}
+.tier #hdr em,.tier #peak{animation:hdrflash 2.6s ease-out}
+body.theme-mono #barflash{display:none}
 @keyframes burst{0%{opacity:0;transform:scale(.35)}25%{opacity:.9}100%{opacity:0;transform:scale(2.4)}}
 @keyframes wash{0%{opacity:0}18%{opacity:.3}100%{opacity:0}}
 @keyframes zoom{0%{transform:scale(.98)}60%{transform:scale(1.01)}100%{transform:scale(1)}}
@@ -240,19 +619,36 @@ body.p-strip #rank{font-size:32px}
 body.p-strip #hdr{margin-top:8px}
 body.p-strip #rating{margin-top:10px}
 body.p-strip .bar{margin-top:9px}
+body.p-strip.theme-ribbon #tile:before{width:52px;height:52px;margin:-26px 0 0 -26px}
+body.p-strip.theme-orb #w:before{left:86px;top:53px}
+body.p-strip.theme-orb #body{left:102px;top:14px;padding:7px 14px 9px}
+body.p-strip.theme-orb #hdr{margin-top:0}
+body.p-strip.theme-orb #rating{margin-top:5px}
+body.p-strip.theme-orb .bar{margin-top:5px}
 body.p-frame #w{background:transparent;border:1px solid var(--accentline)}
 body.p-frame #w:after{display:none}
 body.p-frame .stat{background:var(--scrim)}
 body.no-panel #w{background:transparent}
 body.no-panel #w:after{display:none}
 body.no-panel .stat{background:var(--scrim)}
+body.p-frame.theme-glass #w,body.no-panel.theme-glass #w{backdrop-filter:none;-webkit-backdrop-filter:none}
+body.p-frame.theme-orb #body,body.no-panel.theme-orb #body{background:transparent;border-color:transparent;box-shadow:none}
+body.no-panel.theme-arcade #w{border:0}
+body.no-panel.theme-ribbon #w{border-left:0}
 /* frame and no-panel have no card behind them. The default keeps exactly the look it had; the other
    themes carry a halo so their text still reads over whatever the game is doing behind it. */
 body.p-frame #w,body.no-panel #w{--halo:none}
-body.p-frame.theme-light #w,body.no-panel.theme-light #w{--halo:0 1px 3px rgba(255,255,255,.95),0 0 10px rgba(255,255,255,.85)}
+body.p-frame.theme-light #w,body.no-panel.theme-light #w,
+body.p-frame.theme-dossier #w,body.no-panel.theme-dossier #w{--halo:0 1px 3px rgba(255,255,255,.95),0 0 10px rgba(255,255,255,.85)}
 body.p-frame.theme-mono #w,body.no-panel.theme-mono #w{--halo:0 1px 3px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.75)}
 body.p-frame.theme-tier #w,body.no-panel.theme-tier #w{--halo:0 1px 3px rgba(2,7,12,.85),0 0 10px rgba(2,7,12,.7)}
-body.p-frame.theme-quiet #w,body.no-panel.theme-quiet #w{--halo:0 1px 3px rgba(2,7,12,.9),0 0 10px rgba(2,7,12,.8)}
+body.p-frame.theme-quiet #w,body.no-panel.theme-quiet #w,
+body.p-frame.theme-glass #w,body.no-panel.theme-glass #w,
+body.p-frame.theme-hud #w,body.no-panel.theme-hud #w,
+body.p-frame.theme-arcade #w,body.no-panel.theme-arcade #w,
+body.p-frame.theme-ribbon #w,body.no-panel.theme-ribbon #w,
+body.p-frame.theme-orb #w,body.no-panel.theme-orb #w,
+body.p-frame.theme-chroma #w,body.no-panel.theme-chroma #w{--halo:0 1px 3px rgba(2,7,12,.9),0 0 10px rgba(2,7,12,.8)}
 body.p-frame #rank,body.p-frame #hdr,body.p-frame #rating,body.p-frame #rval,body.p-frame .stat,
 body.no-panel #rank,body.no-panel #hdr,body.no-panel #rating,body.no-panel #rval,body.no-panel .stat{text-shadow:var(--halo)}
 /* setup panel, shown only when there is no Riot ID yet or with ?setup=1 */
@@ -319,7 +715,7 @@ let PRESET=String(pick("preset","card"));
 let SCALE=Math.min(1.6,Math.max(0.5,parseFloat(pick("scale",1))||1));
 let OPACITY=Math.min(1,Math.max(0.2,parseFloat(pick("opacity",1))||1));
 let PANEL=String(pick("panel","on"))!=="off";
-const THEMES=["dark","light","mono","tier","quiet"];
+const THEMES=["dark","light","mono","tier","quiet","glass","hud","arcade","ribbon","dossier","orb","chroma"];
 let THEME=String(pick("theme","dark"));if(THEMES.indexOf(THEME)<0)THEME="dark";
 const RESET=Q.get("reset")==="1";
 const STORE="rank-"+NAME+TAG;
@@ -386,6 +782,7 @@ function fire(cls,ms){
   const b=document.body;
   const wt=$("wordtxt");
   if(wt)wt.textContent=cls==="win"?"VICTORY":cls==="loss"?"DEFEAT":"";
+  b.classList.add("settled");
   b.classList.remove("win","loss","tier");void b.offsetWidth;b.classList.add(cls);
   clearTimeout(fire._t);
   if(!Q.get("at"))fire._t=setTimeout(()=>b.classList.remove(cls),ms);
@@ -575,7 +972,7 @@ if(TEST){
     setTimeout(()=>{
       if(TEST!=="none")fireDemo(TEST);
       setTimeout(()=>{
-        const els=[$("burst"),$("wash"),$("redflash"),$("barflash"),$("last"),$("sweep"),$("flare"),$("dim"),$("edgepulse"),$("word"),$("wl"),$("peak"),$("rrnum"),$("w")];
+        const els=[$("burst"),$("wash"),$("redflash"),$("barflash"),$("last"),$("sweep"),$("flare"),$("dim"),$("edgepulse"),$("word"),$("wl"),$("peak"),$("rrnum"),$("rank"),$("emblemimg"),$("w")];
         els.forEach(el=>{if(el){el.style.animationDelay=-AT+"s";el.style.animationPlayState="paused"}});
       },60);
     },TEST==="none"?200:300);
