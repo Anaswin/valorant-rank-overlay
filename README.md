@@ -1,6 +1,6 @@
 # Rankframe
 
-A rank card for your Valorant stream. It shows your current rank, the rank emblem, RR with a progress bar, your last game's RR change, your session record and your last few competitive results, sitting over the game in OBS.
+A rank card for your Valorant stream. It shows your rank emblem, your tier, RR out of 100 with a progress bar, the RR change from your last game and your current win or loss streak, sitting over the game in OBS.
 
 Everything runs in your browser. No account, no server, nothing stored anywhere except your own browser.
 
@@ -14,7 +14,7 @@ Pick a preset, scale, opacity and panel while you are there, and use the three t
 
 ## In OBS
 
-Add a **Browser** source, leave **Local file** unticked, paste the overlay URL, and use width `460`, height `250` at 100% scale. The page background is transparent, so it sits over the game.
+Add a **Browser** source, leave **Local file** unticked, paste the overlay URL, and use width `420`, height `202` at 100% scale. The page background is transparent, so it sits over the game.
 
 If the site is ever down, **Download standalone file** builds one HTML file with your details and look inside it. Point a Browser source at that as a local file instead.
 
