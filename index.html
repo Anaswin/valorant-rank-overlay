@@ -292,19 +292,20 @@ $("showkey").onchange=e=>{$("key").type=e.target.checked?"text":"password"};
 
 /* the ? beside the key field: hover, tap or keyboard opens it; outside click or Escape closes it */
 const qb=$("keyhelp-btn"), qp=$("keyhelp"), kw=qp.parentNode;
-let qOpen=false;
+let qOpen=false, qPinned=false;
 function setQ(open){
   qOpen=open;
   qp.hidden=!open;
   qb.setAttribute("aria-expanded",open?"true":"false");
 }
-qb.addEventListener("click",e=>{e.preventDefault();setQ(!qOpen)});
-qb.addEventListener("mouseenter",()=>setQ(true));
+/* hover and focus open it; a click or tap pins it open, and a second click closes it */
+qb.addEventListener("mouseenter",()=>{if(!qPinned)setQ(true)});
 qb.addEventListener("focus",()=>setQ(true));
-qp.addEventListener("mouseenter",()=>setQ(true));
-kw.addEventListener("mouseleave",()=>{if(!kw.contains(document.activeElement))setQ(false)});
-document.addEventListener("click",e=>{if(qOpen&&!kw.contains(e.target)&&!qb.contains(e.target))setQ(false)});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&qOpen){setQ(false);qb.focus()}});
+qb.addEventListener("click",e=>{e.preventDefault();qPinned=!qPinned;setQ(qPinned)});
+qp.addEventListener("mouseenter",()=>{if(!qPinned)setQ(true)});
+kw.addEventListener("mouseleave",()=>{if(!qPinned&&!kw.contains(document.activeElement))setQ(false)});
+document.addEventListener("click",e=>{if(qOpen&&!kw.contains(e.target)&&!qb.contains(e.target)){qPinned=false;setQ(false)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&qOpen){qPinned=false;setQ(false);qb.focus()}});
 $("pv").addEventListener("load",()=>{fit();liveLook()});
 
 $("t-win").onclick=()=>fire("win");
