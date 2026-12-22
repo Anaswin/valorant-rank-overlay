@@ -55,10 +55,10 @@ body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow
 .stat b.up{color:#5ff2c8}
 .stat b.down{color:#ff4d5e}
 .stat.pk{text-align:right}
-.stat.pk .pkrow{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:1px;height:22px}
-.stat.pk img{height:17px;width:17px;object-fit:contain;flex:0 0 auto;opacity:0;transition:opacity .35s ease}
+.stat.pk .pkrow{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:0;height:22px}
+.stat.pk img{height:22px;width:22px;object-fit:contain;flex:0 0 auto;opacity:0;transition:opacity .35s ease}
 .stat.pk img.on{opacity:1}
-.stat.pk b{display:inline-block;font-size:15px;line-height:1;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}
+.stat.pk b{display:inline-block;font-size:16px;line-height:1;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}
 #msg{position:absolute;left:125px;right:18px;bottom:2px;font-size:10px;color:#ffb3bb;opacity:.6;z-index:2}
 /* ---------- idle layers ---------- */
 #glow,#wash,#burst,#redflash,#barflash{position:absolute;inset:0;pointer-events:none;z-index:1}
@@ -71,6 +71,14 @@ body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow
 #wash{background:rgba(255,255,255,.5);opacity:0;mix-blend-mode:overlay}
 #burst{inset:auto;left:62px;top:67px;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;
    border:2px solid #96f3bb;box-shadow:0 0 26px #96f3bb,inset 0 0 20px #96f3bb;opacity:0}
+/* win / loss layers: transform and opacity only, nothing painted */
+#sweep,#flare,#dim,#edgepulse{position:absolute;pointer-events:none;opacity:0}
+#sweep{inset:0;z-index:4;transform:translateX(-110%);
+   background:linear-gradient(100deg,transparent 40%,rgba(150,243,187,.34) 50%,transparent 60%)}
+#flare{left:15px;top:20px;width:94px;height:94px;border-radius:50%;z-index:3;transform:scale(.7);
+   background:radial-gradient(circle,rgba(150,243,187,.8),rgba(150,243,187,0) 66%)}
+#dim{inset:0;z-index:3;background:#04090e}
+#edgepulse{inset:1px;z-index:4;border:2px solid var(--ec,rgba(255,45,70,.85));transform:scale(.99)}
 @keyframes breathe{from{opacity:.5}to{opacity:1}}
 @keyframes scan{0%{transform:translateY(-120%)}70%,100%{transform:translateY(320%)}}
 @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -91,20 +99,25 @@ body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow
 
 /* the RR bar has two jobs: it fills on data, and it draws in on load. Keep them on separate elements. */
 #fill{animation:none}
-/* win */
-.win #barflash{animation:barflash .5s ease-out}
-.win #last{animation:popUp 1.6s cubic-bezier(.2,.8,.2,1)}
-.win #w{animation:edge .6s ease-out}
-@keyframes popUp{0%{transform:scale(.6);opacity:0}18%,70%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes barflash{0%{opacity:0}20%{opacity:.55}100%{opacity:0}}
-@keyframes edge{0%{box-shadow:inset 0 0 0 1px #96f3bb}100%{box-shadow:inset 0 0 0 1px transparent}}
-/* loss */
-.loss #w{animation:shake .42s steps(2,end) 2}
-.loss #redflash{animation:redflash .42s ease-out}
-.loss #last{animation:popDrop 1.4s cubic-bezier(.4,0,.6,1)}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(3px)}75%{transform:translateX(-2px)}}
-@keyframes redflash{0%{opacity:0}15%{opacity:.85}45%{opacity:.15}70%{opacity:.6}100%{opacity:0}}
-@keyframes popDrop{0%{transform:scale(.85);opacity:.2}20%,70%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}
+/* win: a green sweep across the card, the numbers pop, the emblem flares. ~1s, then still. */
+.win #sweep{animation:sweep .95s cubic-bezier(.25,.6,.2,1)}
+.win #last{animation:popUp .95s cubic-bezier(.2,.8,.2,1)}
+.win #wl{animation:popNum .8s cubic-bezier(.2,.8,.2,1)}
+.win #flare{animation:flare .95s ease-out}
+.win #edgepulse{--ec:rgba(150,243,187,.85);animation:edgepulse .95s ease-out}
+@keyframes sweep{0%{opacity:0;transform:translateX(-110%)}12%{opacity:1}70%{opacity:.7}100%{opacity:0;transform:translateX(110%)}}
+@keyframes popUp{0%{transform:scale(.62);opacity:0}22%{transform:scale(1.04);opacity:1}45%,100%{transform:scale(1);opacity:1}}
+@keyframes popNum{0%{transform:scale(.8);opacity:.35}35%{transform:scale(1.07);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes flare{0%{opacity:0;transform:scale(.62)}18%{opacity:.95}100%{opacity:0;transform:scale(1.45)}}
+@keyframes edgepulse{0%{opacity:0;transform:scale(.99)}16%{opacity:.9}100%{opacity:0;transform:scale(1.006)}}
+/* loss: the card dims and shakes, a red ring pulses round the edges, the change drops in red. ~1s. */
+.loss #w{animation:shake .8s cubic-bezier(.36,.07,.19,.97)}
+.loss #dim{animation:dim 1s ease-out}
+.loss #edgepulse{animation:edgepulse 1s ease-out}
+.loss #last{animation:popDrop .95s cubic-bezier(.4,0,.6,1)}
+@keyframes shake{0%,100%{transform:translateX(0)}10%{transform:translateX(-5px)}22%{transform:translateX(4px)}34%{transform:translateX(-3px)}46%{transform:translateX(2px)}58%{transform:translateX(-1px)}70%,100%{transform:translateX(0)}}
+@keyframes dim{0%{opacity:0}14%{opacity:.5}62%{opacity:.22}100%{opacity:0}}
+@keyframes popDrop{0%{transform:translateY(-4px) scale(.85);opacity:.15}24%{transform:none;opacity:1}100%{transform:none;opacity:1}}
 /* tier change */
 .tier #burst{animation:burst 1.5s cubic-bezier(.15,.7,.2,1) forwards}
 .tier #wash{animation:wash 1.5s ease-out}
@@ -156,7 +169,7 @@ body.no-panel .stat{background:rgba(23,33,45,.5)}
   <div class="st" id="s-st"></div>
 </div>
 <div id="wrap"><div id="w">
-  <div id="glow"></div><div id="wash"></div><div id="redflash"></div><div id="barflash"></div><div id="burst"></div>
+  <div id="glow"></div><div id="wash"></div><div id="redflash"></div><div id="barflash"></div><div id="burst"></div><div id="sweep"></div><div id="flare"></div><div id="dim"></div><div id="edgepulse"></div>
   <span class="acc tl"><svg width="60" height="60" viewBox="0 0 60 60"><path d="M0 50 L0 12 L12 0 L54 0" fill="none" stroke="#ff4655" stroke-width="2.5"/></svg></span>
   <span class="acc br"><svg width="60" height="60" viewBox="0 0 60 60"><path d="M60 28 L60 46 L46 60 L14 60" fill="none" stroke="#ff4655" stroke-width="2.5"/></svg></span>
   <span class="bars"></span>
@@ -322,8 +335,8 @@ function show(c,peak,acct){
       const up=c.elo>prevElo;
       hdrWord(up?"RANK UP":"RANK DOWN",2600);
       fire("tier",1600);
-    } else if(d>0){fire("win",2200)}
-    else if(d<0){fire("loss",1700)}
+    } else if(d>0){fire("win",1050)}
+    else if(d<0){fire("loss",1050)}
   }
   const fromRR=prevElo!==null&&prevTier===tier?Math.max(0,Math.min(100,c.rr-d)):c.rr;
   s.elo=c.elo;s.tier=tier;s.time=Date.now();
@@ -387,12 +400,12 @@ function fireDemo(name){
   if(name==="win"){
     $("last").textContent="+19";$("last").className="up";
 $("wl").textContent="2 / 1";
-    fire("win",2200);return
+    fire("win",1050);return
   }
   if(name==="loss"){
     $("last").textContent="-14";$("last").className="down";
 $("wl").textContent="1 / 2";
-    fire("loss",1700);return
+    fire("loss",1050);return
   }
   if(name==="tier"){
     const rank=$("rank"),txt=rank.textContent,size=rank.style.fontSize;
@@ -434,7 +447,7 @@ if(TEST){
     setTimeout(()=>{
       if(TEST!=="none")fireDemo(TEST);
       setTimeout(()=>{
-        const els=[$("burst"),$("wash"),$("redflash"),$("barflash"),$("last")];
+        const els=[$("burst"),$("wash"),$("redflash"),$("barflash"),$("last"),$("sweep"),$("flare"),$("dim"),$("edgepulse"),$("wl"),$("peak"),$("rrnum"),$("w")];
         els.forEach(el=>{if(el){el.style.animationDelay=-AT+"s";el.style.animationPlayState="paused"}});
       },60);
     },TEST==="none"?200:300);
