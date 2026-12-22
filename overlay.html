@@ -34,12 +34,9 @@ body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow
 /* right column */
 #body{position:absolute;left:125px;right:18px;top:0;z-index:2}
 #hdr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:20px;font-size:10px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;white-space:nowrap}
-#hdr .who{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;font-size:12px;letter-spacing:1.9px}
+#hdr .who{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;font-size:13px;letter-spacing:2.1px}
 #hdr .who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 #hdr .who em{flex:0 0 auto;white-space:nowrap}
-#peakbox{flex:0 0 auto;font-size:9px;letter-spacing:1.6px;color:#5c6b7d}
-#peakbox b{font-weight:700;color:#d3dde6;letter-spacing:1.6px}
-#peakbox i{font-style:normal;margin-right:5px}
 #hdr .who b{color:#ff4655;font-weight:700}
 #hdr .who em{font-style:normal;color:#d3dde6;font-size:11px;letter-spacing:1.6px}
 #hdr .who em{margin-left:6px}
@@ -57,6 +54,11 @@ body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow
 .stat b{display:block;font-size:22px;opacity:1;line-height:1.15;letter-spacing:0}
 .stat b.up{color:#5ff2c8}
 .stat b.down{color:#ff4d5e}
+.stat.pk{text-align:right}
+.stat.pk .pkrow{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:1px;height:22px}
+.stat.pk img{height:17px;width:17px;object-fit:contain;flex:0 0 auto;opacity:0;transition:opacity .35s ease}
+.stat.pk img.on{opacity:1}
+.stat.pk b{display:inline-block;font-size:15px;line-height:1;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}
 #msg{position:absolute;left:125px;right:18px;bottom:2px;font-size:10px;color:#ffb3bb;opacity:.6;z-index:2}
 /* ---------- idle layers ---------- */
 #glow,#wash,#burst,#redflash,#barflash{position:absolute;inset:0;pointer-events:none;z-index:1}
@@ -85,6 +87,7 @@ body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow
 #stats .stat{animation:boxIn .5s cubic-bezier(.2,.8,.2,1) both}
 #stats .stat:nth-child(1){animation-delay:.44s}
 #stats .stat:nth-child(2){animation-delay:.52s}
+#stats .stat:nth-child(3){animation-delay:.60s}
 
 /* the RR bar has two jobs: it fills on data, and it draws in on load. Keep them on separate elements. */
 #fill{animation:none}
@@ -159,7 +162,7 @@ body.no-panel .stat{background:rgba(23,33,45,.5)}
   <span class="bars"></span>
   <div id="tile"><i class="d1"></i><i class="d2"></i><div id="scan"></div><img id="emblemimg" alt=""></div>
   <div id="body">
-    <div id="hdr"><span class="who"><b id="who">Your Name</b><em id="whotag">#0000</em></span><span id="peakbox"><i>PEAK</i><b id="peak">&mdash;</b></span></div>
+    <div id="hdr"><span class="who"><b id="who">Your Name</b><em id="whotag">#0000</em></span></div>
     <div id="rank">Loading</div>
     <div id="rating"><span id="rlabel">RANK RATING</span><span id="rval"><b id="rrnum">0</b> <i>/ 100 RR</i></span></div>
     <div class="bar"><div id="fill"></div></div>
@@ -167,6 +170,7 @@ body.no-panel .stat{background:rgba(23,33,45,.5)}
     <div id="stats">
       <div class="stat">Last game<b id="last">0</b></div>
       <div class="stat">Win / loss<b id="wl">0 / 0</b></div>
+      <div class="stat pk">Peak<span class="pkrow"><img id="peakimg" alt=""><b id="peak">&mdash;</b></span></div>
     </div>
   <div id="msg"></div>
 </div></div>
@@ -286,8 +290,21 @@ function paintWho(acct){
   $("whotag").textContent=tg;
 }
 function paintPeak(peak){
-  const n=peak&&peak.tier&&peak.tier.name;
+  const t=peak&&peak.tier, n=t&&t.name;
   $("peak").textContent=n?n:"\u2014";
+  setPeakEmblem(n?(typeof t.id==="number"?t.id:tierIdFromName(n)):null);
+}
+/* the peak tier's own emblem, small, beside the tier name in the bottom row */
+let peakEmblemId=null;
+function setPeakEmblem(id){
+  const img=$("peakimg");
+  if(!img)return;
+  if(id===null||id===undefined){img.classList.remove("on");peakEmblemId=null;return}
+  if(id===peakEmblemId)return;
+  peakEmblemId=id;
+  img.onload=()=>img.classList.add("on");
+  img.onerror=()=>{img.classList.remove("on");peakEmblemId=null};
+  img.src="https://media.valorant-api.com/competitivetiers/"+TIERSET+"/"+id+"/smallicon.png";
 }
 function show(c,peak,acct){
   const tier=c&&c.tier&&c.tier.name;
@@ -401,14 +418,14 @@ if(!TEST){
   if(API_KEY&&NAME&&TAG&&!DEMO){poll();pollHist();setInterval(()=>{poll();pollHist()},60000)}
   else{
     show(DEMOSTATE);
-    if(SAMPLE){$("last").textContent="+19";$("last").className="up";$("wl").textContent="2 / 1";$("peak").textContent="Immortal 1"}
+    if(SAMPLE){$("last").textContent="+19";$("last").className="up";$("wl").textContent="2 / 1";paintPeak({tier:{name:"Immortal 1"}})}
     $("msg").textContent=SAMPLE?"":"Demo values";
   }
 }
 /* ---- stills for visual checks: ?test=win|loss|tier|quiet&at=0.4 ---- */
 if(TEST){
   show(DEMOSTATE);
-  if(SAMPLE){$("last").textContent="+19";$("last").className="up";$("wl").textContent="2 / 1";$("peak").textContent="Immortal 1"}
+  if(SAMPLE){$("last").textContent="+19";$("last").className="up";$("wl").textContent="2 / 1";paintPeak({tier:{name:"Immortal 1"}})}
   hasData=true;
   if(TEST==="quiet"){
     /* good numbers already on screen, then a real poll with a bad key: nothing may be painted */
