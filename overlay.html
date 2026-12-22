@@ -34,14 +34,14 @@ body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow
 /* right column */
 #body{position:absolute;left:125px;right:18px;top:0;z-index:2}
 #hdr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:20px;font-size:10px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;white-space:nowrap}
-#hdr .who{flex:1 1 auto;min-width:0;display:flex;align-items:baseline}
+#hdr .who{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;font-size:12px;letter-spacing:1.9px}
 #hdr .who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 #hdr .who em{flex:0 0 auto;white-space:nowrap}
 #peakbox{flex:0 0 auto;font-size:9px;letter-spacing:1.6px;color:#5c6b7d}
 #peakbox b{font-weight:700;color:#d3dde6;letter-spacing:1.6px}
 #peakbox i{font-style:normal;margin-right:5px}
 #hdr .who b{color:#ff4655;font-weight:700}
-#hdr .who em{font-style:normal;color:#d3dde6}
+#hdr .who em{font-style:normal;color:#d3dde6;font-size:11px;letter-spacing:1.6px}
 #hdr .who em{margin-left:6px}
 #hdr .who em:before{content:"#";color:#5c6b7d;margin-right:2px}
 #hdr em{font-style:normal;color:#d3dde6;transition:color .3s}
@@ -85,7 +85,7 @@ body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow
 #stats .stat{animation:boxIn .5s cubic-bezier(.2,.8,.2,1) both}
 #stats .stat:nth-child(1){animation-delay:.44s}
 #stats .stat:nth-child(2){animation-delay:.52s}
-#stats .stat:nth-child(3){animation-delay:.60s}
+
 /* the RR bar has two jobs: it fills on data, and it draws in on load. Keep them on separate elements. */
 #fill{animation:none}
 /* win */
@@ -166,7 +166,6 @@ body.no-panel .stat{background:rgba(23,33,45,.5)}
   </div>
     <div id="stats">
       <div class="stat">Last game<b id="last">0</b></div>
-      <div class="stat">Session RR<b id="net">0</b></div>
       <div class="stat">Win / loss<b id="wl">0 / 0</b></div>
     </div>
   <div id="msg"></div>
@@ -319,8 +318,6 @@ function show(c,peak,acct){
   const lv=$("last");
   lv.textContent=(typeof c.last_change==="number"&&c.last_change!==0)?signed(c.last_change):"0";
   lv.className=c.last_change>0?"up":c.last_change<0?"down":"";
-  $("net").textContent=signed(s.net);
-  $("net").className=s.net>0?"up":s.net<0?"down":"";
   $("wl").textContent=s.w+" / "+s.l;
   $("wl").className="";
   lastData=c;
@@ -372,12 +369,12 @@ if((!CONFIGURED&&!DEMO)||Q.get("setup")==="1"){
 function fireDemo(name){
   if(name==="win"){
     $("last").textContent="+19";$("last").className="up";
-    $("net").textContent="+22";$("net").className="up";$("wl").textContent="2 / 1";
+$("wl").textContent="2 / 1";
     fire("win",2200);return
   }
   if(name==="loss"){
     $("last").textContent="-14";$("last").className="down";
-    $("net").textContent="-8";$("net").className="down";$("wl").textContent="1 / 2";
+$("wl").textContent="1 / 2";
     fire("loss",1700);return
   }
   if(name==="tier"){
@@ -404,14 +401,14 @@ if(!TEST){
   if(API_KEY&&NAME&&TAG&&!DEMO){poll();pollHist();setInterval(()=>{poll();pollHist()},60000)}
   else{
     show(DEMOSTATE);
-    if(SAMPLE){$("last").textContent="+19";$("last").className="up";$("net").textContent="+22";$("net").className="up";$("wl").textContent="2 / 1";$("peak").textContent="Immortal 1"}
+    if(SAMPLE){$("last").textContent="+19";$("last").className="up";$("wl").textContent="2 / 1";$("peak").textContent="Immortal 1"}
     $("msg").textContent=SAMPLE?"":"Demo values";
   }
 }
 /* ---- stills for visual checks: ?test=win|loss|tier|quiet&at=0.4 ---- */
 if(TEST){
   show(DEMOSTATE);
-  if(SAMPLE){$("last").textContent="+19";$("last").className="up";$("net").textContent="+22";$("net").className="up";$("wl").textContent="2 / 1";$("peak").textContent="Immortal 1"}
+  if(SAMPLE){$("last").textContent="+19";$("last").className="up";$("wl").textContent="2 / 1";$("peak").textContent="Immortal 1"}
   hasData=true;
   if(TEST==="quiet"){
     /* good numbers already on screen, then a real poll with a bad key: nothing may be painted */
