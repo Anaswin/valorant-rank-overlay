@@ -44,13 +44,11 @@ body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow
 #rval i{font-style:normal;font-size:13px;color:#e6edf3}
 .bar{margin-top:6px;height:4px;background:#34424f;overflow:hidden}
 #fill{height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:#71dea2;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-#stats{position:absolute;left:15px;right:18px;bottom:15px;display:flex;gap:9px;z-index:2}
-.stat{flex:1;display:flex;justify-content:space-between;align-items:center;background:#17212d;border:1px solid #354352;
-   padding:8px 11px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#b8c4d1;white-space:nowrap;overflow:hidden}
-.stat b{font-size:15px;font-weight:800;color:#f3f7f8;letter-spacing:0}
-.stat:first-child{justify-content:flex-start;gap:12px}
-.stat.alt{border-color:#c34b35}
-.stat.alt b{color:#96f3bb}
+#stats{position:absolute;left:15px;right:18px;bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;z-index:2}
+.stat{font-size:17px;opacity:.75;line-height:1.1;white-space:nowrap}
+.stat b{display:block;font-size:30px;opacity:1;line-height:1.1;letter-spacing:0}
+.stat b.up{color:#5ff2c8}
+.stat b.down{color:#ff4d5e}
 #msg{position:absolute;left:125px;right:18px;bottom:2px;font-size:10px;color:#ffb3bb;opacity:.6;z-index:2}
 /* ---------- idle layers ---------- */
 #glow,#wash,#burst,#redflash,#barflash{position:absolute;inset:0;pointer-events:none;z-index:1}
@@ -77,13 +75,14 @@ body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow
 #rating{animation:in .5s cubic-bezier(.2,.8,.2,1) .34s both}
 .bar{transform-origin:left center;animation:ruleIn .5s cubic-bezier(.2,.8,.2,1) .42s both}
 #stats .stat{animation:boxIn .5s cubic-bezier(.2,.8,.2,1) both}
-#stats .stat:nth-child(1){animation-delay:.48s}
-#stats .stat:nth-child(2){animation-delay:.56s}
+#stats .stat:nth-child(1){animation-delay:.44s}
+#stats .stat:nth-child(2){animation-delay:.52s}
+#stats .stat:nth-child(3){animation-delay:.60s}
 /* the RR bar has two jobs: it fills on data, and it draws in on load. Keep them on separate elements. */
 #fill{animation:none}
 /* win */
 .win #barflash{animation:barflash .5s ease-out}
-.win #prev{animation:popUp 1.6s cubic-bezier(.2,.8,.2,1)}
+.win #last{animation:popUp 1.6s cubic-bezier(.2,.8,.2,1)}
 .win #w{animation:edge .6s ease-out}
 @keyframes popUp{0%{transform:scale(.6);opacity:0}18%,70%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}
 @keyframes barflash{0%{opacity:0}20%{opacity:.55}100%{opacity:0}}
@@ -91,7 +90,7 @@ body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow
 /* loss */
 .loss #w{animation:shake .42s steps(2,end) 2}
 .loss #redflash{animation:redflash .42s ease-out}
-.loss #prev{animation:popDrop 1.4s cubic-bezier(.4,0,.6,1)}
+.loss #last{animation:popDrop 1.4s cubic-bezier(.4,0,.6,1)}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(3px)}75%{transform:translateX(-2px)}}
 @keyframes redflash{0%{opacity:0}15%{opacity:.85}45%{opacity:.15}70%{opacity:.6}100%{opacity:0}}
 @keyframes popDrop{0%{transform:scale(.85);opacity:.2}20%,70%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}
@@ -158,8 +157,9 @@ body.no-panel .stat{background:rgba(23,33,45,.5)}
     <div class="bar"><div id="fill"></div></div>
   </div>
     <div id="stats">
-      <div class="stat"><span>PRV RR</span><b id="prev">0</b></div>
-      <div class="stat alt"><span>MATCH STREAK</span><b id="streak">&mdash;</b></div>
+      <div class="stat">Last game<b id="last">0</b></div>
+      <div class="stat">Session RR<b id="net">0</b></div>
+      <div class="stat">Win / loss<b id="wl">0 / 0</b></div>
     </div>
   <div id="msg"></div>
 </div></div>
@@ -292,9 +292,13 @@ function show(c){
   $("rank").style.fontSize=tier.length>11?"29px":"35px";
   countTo($("rrnum"),fromRR,c.rr);
   $("fill").style.transform="scaleX("+(Math.min(c.rr,100)/100)+")";
-  const pv=$("prev");
-  pv.textContent=(typeof c.last_change==="number"&&c.last_change!==0)?signed(c.last_change):"0";
-  pv.style.color=c.last_change>0?"#96f3bb":c.last_change<0?"#ff6b7d":"#f3f7f8";
+  const lv=$("last");
+  lv.textContent=(typeof c.last_change==="number"&&c.last_change!==0)?signed(c.last_change):"0";
+  lv.className=c.last_change>0?"up":c.last_change<0?"down":"";
+  $("net").textContent=signed(s.net);
+  $("net").className=s.net>0?"up":s.net<0?"down":"";
+  $("wl").textContent=s.w+" / "+s.l;
+  $("wl").className="";
   lastData=c;
 }
 function errText(st){
@@ -325,7 +329,7 @@ async function pollHist(){
     if(!r.ok)return;
     const j=await r.json();
     lastHist=histItems(j);
-    $("streak").textContent=streakText(lastHist);
+    
   }catch(e){}
 }
 /* ---- setup panel: only shown when there is no Riot ID yet, or with ?setup=1 ---- */
@@ -343,13 +347,13 @@ if((!CONFIGURED&&!DEMO)||Q.get("setup")==="1"){
 /* ---- fire an animation on demand (studio test buttons, ?test= stills) ---- */
 function fireDemo(name){
   if(name==="win"){
-    $("prev").textContent="+19";$("prev").style.color="#96f3bb";
-    $("streak").textContent="3 WINS";
+    $("last").textContent="+19";$("last").className="up";
+    $("net").textContent="+22";$("net").className="up";$("wl").textContent="2 / 1";
     fire("win",2200);return
   }
   if(name==="loss"){
-    $("prev").textContent="-14";$("prev").style.color="#ff6b7d";
-    $("streak").textContent="2 LOSSES";
+    $("last").textContent="-14";$("last").className="down";
+    $("net").textContent="-8";$("net").className="down";$("wl").textContent="1 / 2";
     fire("loss",1700);return
   }
   if(name==="tier"){
@@ -376,14 +380,14 @@ if(!TEST){
   if(API_KEY&&NAME&&TAG&&!DEMO){poll();pollHist();setInterval(()=>{poll();pollHist()},60000)}
   else{
     show(DEMOSTATE);
-    if(SAMPLE){$("streak").textContent="3 WINS";$("prev").textContent="+19";$("prev").style.color="#96f3bb"}
+    if(SAMPLE){$("last").textContent="+19";$("last").className="up";$("net").textContent="+22";$("net").className="up";$("wl").textContent="2 / 1"}
     $("msg").textContent=SAMPLE?"":"Demo values";
   }
 }
 /* ---- stills for visual checks: ?test=win|loss|tier|quiet&at=0.4 ---- */
 if(TEST){
   show(DEMOSTATE);
-  if(SAMPLE){$("streak").textContent="3 WINS";$("prev").textContent="+19";$("prev").style.color="#96f3bb"}
+  if(SAMPLE){$("last").textContent="+19";$("last").className="up";$("net").textContent="+22";$("net").className="up";$("wl").textContent="2 / 1"}
   hasData=true;
   if(TEST==="quiet"){
     /* good numbers already on screen, then a real poll with a bad key: nothing may be painted */
@@ -392,7 +396,7 @@ if(TEST){
     setTimeout(()=>{
       if(TEST!=="none")fireDemo(TEST);
       setTimeout(()=>{
-        const els=[$("burst"),$("wash"),$("redflash"),$("barflash"),$("prev")];
+        const els=[$("burst"),$("wash"),$("redflash"),$("barflash"),$("last")];
         els.forEach(el=>{if(el){el.style.animationDelay=-AT+"s";el.style.animationPlayState="paused"}});
       },60);
     },TEST==="none"?200:300);
