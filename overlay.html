@@ -33,9 +33,17 @@ body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow
 #tile i.d2{right:-10px;bottom:20px}
 /* right column */
 #body{position:absolute;left:125px;right:18px;top:0;z-index:2}
-#hdr{display:flex;align-items:baseline;gap:8px;margin-top:20px;font-size:10px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;white-space:nowrap}
-#hdr b{color:#ff4655;font-weight:700}
-#hdr span{color:#5c6b7d}
+#hdr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:20px;font-size:10px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;white-space:nowrap}
+#hdr .who{flex:1 1 auto;min-width:0;display:flex;align-items:baseline}
+#hdr .who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#hdr .who em{flex:0 0 auto;white-space:nowrap}
+#peakbox{flex:0 0 auto;font-size:9px;letter-spacing:1.6px;color:#5c6b7d}
+#peakbox b{font-weight:700;color:#d3dde6;letter-spacing:1.6px}
+#peakbox i{font-style:normal;margin-right:5px}
+#hdr .who b{color:#ff4655;font-weight:700}
+#hdr .who em{font-style:normal;color:#d3dde6}
+#hdr .who em{margin-left:6px}
+#hdr .who em:before{content:"#";color:#5c6b7d;margin-right:2px}
 #hdr em{font-style:normal;color:#d3dde6;transition:color .3s}
 #rank{margin-top:3px;font-size:35px;line-height:1.0;font-weight:700;letter-spacing:3.2px;text-transform:uppercase;color:#f3f7f8;white-space:nowrap}
 #rating{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:#b8c4d1;white-space:nowrap}
@@ -44,9 +52,9 @@ body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow
 #rval i{font-style:normal;font-size:13px;color:#e6edf3}
 .bar{margin-top:6px;height:4px;background:#34424f;overflow:hidden}
 #fill{height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:#71dea2;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-#stats{position:absolute;left:15px;right:18px;bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;z-index:2}
-.stat{font-size:17px;opacity:.75;line-height:1.1;white-space:nowrap}
-.stat b{display:block;font-size:30px;opacity:1;line-height:1.1;letter-spacing:0}
+#stats{position:absolute;left:15px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;z-index:2}
+.stat{font-size:13px;opacity:.75;line-height:1.15;white-space:nowrap}
+.stat b{display:block;font-size:22px;opacity:1;line-height:1.15;letter-spacing:0}
 .stat b.up{color:#5ff2c8}
 .stat b.down{color:#ff4d5e}
 #msg{position:absolute;left:125px;right:18px;bottom:2px;font-size:10px;color:#ffb3bb;opacity:.6;z-index:2}
@@ -151,7 +159,7 @@ body.no-panel .stat{background:rgba(23,33,45,.5)}
   <span class="bars"></span>
   <div id="tile"><i class="d1"></i><i class="d2"></i><div id="scan"></div><img id="emblemimg" alt=""></div>
   <div id="body">
-    <div id="hdr"><b>VALORANT</b><span>/</span><em id="hdr2">COMPETITIVE</em></div>
+    <div id="hdr"><span class="who"><b id="who">Your Name</b><em id="whotag">#0000</em></span><span id="peakbox"><i>PEAK</i><b id="peak">&mdash;</b></span></div>
     <div id="rank">Loading</div>
     <div id="rating"><span id="rlabel">RANK RATING</span><span id="rval"><b id="rrnum">0</b> <i>/ 100 RR</i></span></div>
     <div class="bar"><div id="fill"></div></div>
@@ -241,9 +249,12 @@ function fire(cls,ms){
 /* the header's right-hand word carries a tier change: RANK UP / RANK DOWN, then back */
 let hdrTimer=null;
 function hdrWord(w,ms){
+  const el=$("peak");
+  if(!el)return;
+  const back=el.textContent;
   clearTimeout(hdrTimer);
-  $("hdr2").textContent=w;
-  if(!Q.get("at"))hdrTimer=setTimeout(()=>{$("hdr2").textContent="COMPETITIVE"},ms);
+  el.textContent=w;
+  if(!Q.get("at"))hdrTimer=setTimeout(()=>{el.textContent=back},ms);
 }
 /* match streak, read off the history the same way a player would count it */
 function streakText(items){
@@ -268,9 +279,22 @@ function histItems(j){
   });
 }
 let lastData=null;
-function show(c){
+/* Riot ID in the header line, peak tier beside it: both from the same v3/mmr answer */
+function paintWho(acct){
+  const nm=(acct&&acct.name)||NAME||"Your Name";
+  const tg=(acct&&acct.tag)||TAG||"0000";
+  $("who").textContent=nm;
+  $("whotag").textContent=tg;
+}
+function paintPeak(peak){
+  const n=peak&&peak.tier&&peak.tier.name;
+  $("peak").textContent=n?n:"\u2014";
+}
+function show(c,peak,acct){
   const tier=c&&c.tier&&c.tier.name;
   if(!tier)return;
+  paintWho(acct);
+  paintPeak(peak);
   setColor(tier);
   setEmblem(typeof c.tier.id==="number"?c.tier.id:tierIdFromName(tier));
   const prevElo=s.elo, prevTier=s.tier;
@@ -315,7 +339,7 @@ async function poll(){
     if(!r.ok)throw new Error(errText(r.status));
     const j=await r.json();
     if(!j||!j.data||!j.data.current)throw new Error("Unexpected response from the API.");
-    show(j.data.current);
+    show(j.data.current,j.data.peak,j.data.account);
     hasData=true;
     $("msg").textContent="";
   }catch(e){
@@ -380,14 +404,14 @@ if(!TEST){
   if(API_KEY&&NAME&&TAG&&!DEMO){poll();pollHist();setInterval(()=>{poll();pollHist()},60000)}
   else{
     show(DEMOSTATE);
-    if(SAMPLE){$("last").textContent="+19";$("last").className="up";$("net").textContent="+22";$("net").className="up";$("wl").textContent="2 / 1"}
+    if(SAMPLE){$("last").textContent="+19";$("last").className="up";$("net").textContent="+22";$("net").className="up";$("wl").textContent="2 / 1";$("peak").textContent="Immortal 1"}
     $("msg").textContent=SAMPLE?"":"Demo values";
   }
 }
 /* ---- stills for visual checks: ?test=win|loss|tier|quiet&at=0.4 ---- */
 if(TEST){
   show(DEMOSTATE);
-  if(SAMPLE){$("last").textContent="+19";$("last").className="up";$("net").textContent="+22";$("net").className="up";$("wl").textContent="2 / 1"}
+  if(SAMPLE){$("last").textContent="+19";$("last").className="up";$("net").textContent="+22";$("net").className="up";$("wl").textContent="2 / 1";$("peak").textContent="Immortal 1"}
   hasData=true;
   if(TEST==="quiet"){
     /* good numbers already on screen, then a real poll with a bad key: nothing may be painted */
