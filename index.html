@@ -76,7 +76,7 @@ button:disabled{opacity:.5;cursor:default}
 <div class="wrap">
   <div class="col">
     <h1 id="site">Rank Overlay</h1>
-    <p class="sub">A rank card for your Valorant stream: your rank, RR, last game, session record and your last few competitive results, on screen over the game.</p>
+    <p class="sub">A rank card for your Valorant stream: your rank, your RR, the last game's RR change and your current win or loss streak, on screen over the game.</p>
     <ol class="how">
       <li>Get a free API key at <a href="https://api.henrikdev.xyz/dashboard" target="_blank" rel="noreferrer">api.henrikdev.xyz/dashboard</a> (Discord sign-in).</li>
       <li>Enter your Riot ID, tag and that key below.</li>
@@ -96,15 +96,6 @@ button:disabled{opacity:.5;cursor:default}
       <option value="kr">kr - Korea</option>
       <option value="latam">latam - Latin America</option>
       <option value="br">br - Brazil</option>
-    </select>
-
-    <label for="hist">Match pills</label>
-    <select id="hist">
-      <option value="1">1 match</option>
-      <option value="2">2 matches</option>
-      <option value="3" selected>3 matches</option>
-      <option value="4">4 matches</option>
-      <option value="5">5 matches</option>
     </select>
 
     <div class="lblrow">
@@ -132,7 +123,7 @@ button:disabled{opacity:.5;cursor:default}
       <option value="strip">Strip - one line, for a corner</option>
       <option value="frame">Frame - outline only, no panel</option>
     </select>
-    <p class="hint">Every preset takes its colour from your rank, so the card always matches your tier.</p>
+    <p class="hint">Card is the full design. Strip drops the stats row. Frame has no panel behind it.</p>
 
     <div class="rowv"><label for="scale">Scale</label><b id="scalev">100%</b></div>
     <input id="scale" type="range" min="50" max="150" step="5" value="100">
@@ -160,7 +151,7 @@ button:disabled{opacity:.5;cursor:default}
       <ol>
         <li>Add a <b>Browser</b> source.</li>
         <li>Leave <b>Local file</b> unticked, paste the overlay URL into <b>URL</b>.</li>
-        <li>Width <code id="obsw">460</code>, height <code id="obsh">250</code>. Tick <b>Shutdown source when not visible</b> off.</li>
+        <li>Width <code id="obsw">420</code>, height <code id="obsh">202</code>. Tick <b>Shutdown source when not visible</b> off.</li>
         <li>Scale it down in the scene to taste, then drag it where you want it.</li>
       </ol>
     </div>
@@ -185,7 +176,8 @@ button:disabled{opacity:.5;cursor:default}
 const SITE=document.title;          /* the product name lives in the <title> tag, and nowhere else */
 const $=id=>document.getElementById(id);
 const KEY="valorant-overlay-config";
-const BASEH={card:250,strip:150,frame:252};
+const BASEH={card:202,strip:170,frame:202};
+const BASEW=420;
 let cfg=null;
 try{cfg=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
 
@@ -198,7 +190,6 @@ function read(){
     tag:$("tag").value.trim().replace(/^#/,""),
     region:$("region").value,
     key:$("key").value.trim(),
-    hist:parseInt($("hist").value,10)||3,
     preset:$("preset").value,
     scale:(parseInt($("scale").value,10)||100)/100,
     opacity:(parseInt($("opacity").value,10)||100)/100,
@@ -208,7 +199,7 @@ function read(){
 function overlayURL(c){
   const u=new URL("overlay.html",location.href);
   u.search=new URLSearchParams({
-    name:c.name,tag:c.tag,region:c.region,key:c.key,hist:String(c.hist),
+    name:c.name,tag:c.tag,region:c.region,key:c.key,
     preset:c.preset,scale:String(c.scale),opacity:String(c.opacity),panel:c.panel
   }).toString();
   return u.toString();
@@ -216,12 +207,12 @@ function overlayURL(c){
 function demoURL(c){
   const u=new URL("overlay.html",location.href);
   u.search=new URLSearchParams({
-    demo:"1",hist:String(c.hist),preset:c.preset,scale:String(c.scale),opacity:String(c.opacity),panel:c.panel
+    demo:"1",preset:c.preset,scale:String(c.scale),opacity:String(c.opacity),panel:c.panel
   }).toString();
   return u.toString();
 }
 function sizeFor(c){
-  return {w:Math.round(460*c.scale),h:Math.round((BASEH[c.preset]||250)*c.scale)};
+  return {w:Math.round(BASEW*c.scale),h:Math.round((BASEH[c.preset]||202)*c.scale)};
 }
 function say(t,good){$("status").textContent=t;$("status").className=good?"ok":"bad"}
 function errText(st){
@@ -244,7 +235,7 @@ function fit(){
   $("pvnote").textContent=(c.name&&c.tag&&c.key)?"your card":"sample card";
 }
 let loadedSig="", reloadT=null;
-function sig(c){return [c.name,c.tag,c.region,c.hist,c.key].join("|")}
+function sig(c){return [c.name,c.tag,c.region,c.key].join("|")}
 function loadPreview(force){
   const c=read(), s=sig(c);
   if(!force&&s===loadedSig)return;
@@ -272,7 +263,7 @@ function onIdentity(){
 
 if(cfg){
   $("name").value=cfg.name||"";$("tag").value=cfg.tag||"";$("region").value=cfg.region||"ap";
-  $("key").value=cfg.key||"";$("hist").value=String(cfg.hist||3);
+  $("key").value=cfg.key||"";
   $("preset").value=cfg.preset||"card";
   $("scale").value=String(Math.round((cfg.scale||1)*100));
   $("opacity").value=String(Math.round((cfg.opacity||1)*100));
@@ -283,7 +274,6 @@ $("opacityv").textContent=$("opacity").value+"%";
 
 ["name","tag","key"].forEach(id=>$(id).addEventListener("input",onIdentity));
 $("region").addEventListener("change",onIdentity);
-$("hist").addEventListener("change",onIdentity);
 $("preset").addEventListener("change",onLook);
 $("panel").addEventListener("change",onLook);
 $("scale").addEventListener("input",()=>{$("scalev").textContent=$("scale").value+"%";onLook()});
