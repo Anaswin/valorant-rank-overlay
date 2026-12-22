@@ -125,6 +125,16 @@ button:disabled{opacity:.5;cursor:default}
     </select>
     <p class="hint">Card is the full design. Strip drops the stats row. Frame has no panel behind it.</p>
 
+    <label for="theme">Theme</label>
+    <select id="theme">
+      <option value="dark">Dark - the original, red accents</option>
+      <option value="light">Light - paper card for a bright scene</option>
+      <option value="mono">Mono - graphite chrome</option>
+      <option value="tier">Tier - the accent follows your rank</option>
+      <option value="quiet">Quiet - darker and lower key</option>
+    </select>
+    <p class="hint">The theme travels in the overlay URL, so OBS keeps it. Every theme keeps the text and the numbers readable over gameplay.</p>
+
     <div class="rowv"><label for="scale">Scale</label><b id="scalev">100%</b></div>
     <input id="scale" type="range" min="50" max="150" step="5" value="100">
 
@@ -191,6 +201,7 @@ function read(){
     region:$("region").value,
     key:$("key").value.trim(),
     preset:$("preset").value,
+    theme:$("theme").value,
     scale:(parseInt($("scale").value,10)||100)/100,
     opacity:(parseInt($("opacity").value,10)||100)/100,
     panel:$("panel").checked?"on":"off"
@@ -201,14 +212,14 @@ function overlayURL(c){
   /* the key goes after the #, which the browser never sends to a server */
   u.hash=new URLSearchParams({
     name:c.name,tag:c.tag,region:c.region,key:c.key,
-    preset:c.preset,scale:String(c.scale),opacity:String(c.opacity),panel:c.panel
+    preset:c.preset,theme:c.theme,scale:String(c.scale),opacity:String(c.opacity),panel:c.panel
   }).toString();
   return u.toString();
 }
 function demoURL(c){
   const u=new URL("overlay.html",location.href);
   u.search=new URLSearchParams({
-    demo:"1",preset:c.preset,scale:String(c.scale),opacity:String(c.opacity),panel:c.panel
+    demo:"1",preset:c.preset,theme:c.theme,scale:String(c.scale),opacity:String(c.opacity),panel:c.panel
   }).toString();
   return u.toString();
 }
@@ -247,7 +258,7 @@ function liveLook(){
   const c=read(), f=$("pv");
   try{
     const st=f.contentWindow&&f.contentWindow.__studio;
-    if(st)st.look({preset:c.preset,scale:c.scale,opacity:c.opacity,panel:c.panel==="on"});
+    if(st)st.look({preset:c.preset,theme:c.theme,scale:c.scale,opacity:c.opacity,panel:c.panel==="on"});
   }catch(e){}
 }
 function refreshURL(){
@@ -266,6 +277,7 @@ if(cfg){
   $("name").value=cfg.name||"";$("tag").value=cfg.tag||"";$("region").value=cfg.region||"ap";
   $("key").value=cfg.key||"";
   $("preset").value=cfg.preset||"card";
+  $("theme").value=cfg.theme||"dark";
   $("scale").value=String(Math.round((cfg.scale||1)*100));
   $("opacity").value=String(Math.round((cfg.opacity||1)*100));
   $("panel").checked=cfg.panel!=="off";
@@ -276,6 +288,7 @@ $("opacityv").textContent=$("opacity").value+"%";
 ["name","tag","key"].forEach(id=>$(id).addEventListener("input",onIdentity));
 $("region").addEventListener("change",onIdentity);
 $("preset").addEventListener("change",onLook);
+$("theme").addEventListener("change",onLook);
 $("panel").addEventListener("change",onLook);
 $("scale").addEventListener("input",()=>{$("scalev").textContent=$("scale").value+"%";onLook()});
 $("opacity").addEventListener("input",()=>{$("opacityv").textContent=$("opacity").value+"%";onLook()});

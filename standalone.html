@@ -10,25 +10,84 @@
 html,body{overflow:hidden}::-webkit-scrollbar{display:none}
 body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow",Arial,sans-serif;color:#f3f7f8;padding:10px}
 /* ---------- card ---------- */
-#w{width:400px;height:182px;position:relative;overflow:hidden;background:#101722;
+/* every colour the card paints comes from these. A theme only changes the values. */
+#w{
+  --bg:#101722; --sheen:rgba(255,255,255,.04);
+  --ink:#f3f7f8; --ink2:#b8c4d1; --ink3:#e6edf3; --sub:#d3dde6; --mute:#5c6b7d;
+  --accent:#ff4655; --accentline:rgba(255,70,85,.45);
+  --tileborder:#385747; --tile1:#1a3329; --tile2:#172923; --tileline:rgba(120,220,170,.12);
+  --good:#96f3bb; --goodDim:#71dea2; --up:#5ff2c8; --bad:#ff4d5e;
+  --goodglow:rgba(150,243,187,.22); --badglow:rgba(255,77,94,.24);
+  --goodring:rgba(150,243,187,.55); --badring:rgba(255,45,70,.6);
+  --track:#34424f; --dim:#04090e; --sweep:rgba(150,243,187,.16); --flare:rgba(150,243,187,.42);
+  --glow:rgba(113,222,162,.16); --scan:rgba(150,243,187,.10); --badflash:rgba(255,45,70,.5);
+  --msg:#ffb3bb; --scrim:rgba(23,33,45,.55); --wordshadow:rgba(2,7,12,.7)
+}
+/* ---------- themes: picked in the studio, carried in the URL, honoured by the standalone file ---------- */
+/* light: a paper card for a bright scene */
+body.theme-light #w{--bg:#f2f5f8;--sheen:rgba(0,0,0,.03);
+  --ink:#0e1319;--ink2:#39485a;--ink3:#0e1319;--sub:#243141;--mute:#6a7787;
+  --accent:#c8102e;--accentline:rgba(200,16,46,.5);
+  --tileborder:#b7c4d1;--tile1:#e6ecf2;--tile2:#dde5ec;--tileline:rgba(20,70,45,.10);
+  --good:#0a6b3b;--goodDim:#0a7a44;--up:#06703f;--bad:#a80f26;
+  --goodglow:rgba(10,107,59,.18);--badglow:rgba(168,15,38,.18);
+  --goodring:rgba(10,107,59,.5);--badring:rgba(168,15,38,.5);
+  --track:#c3ced9;--dim:#f5f8fa;--sweep:rgba(10,107,59,.10);--flare:rgba(10,107,59,.18);
+  --glow:rgba(10,107,59,.08);--scan:rgba(10,107,59,.07);--badflash:rgba(168,15,38,.35);
+  --msg:#390910;--scrim:rgba(242,246,250,.72);--wordshadow:rgba(255,255,255,.85)}
+/* mono: graphite chrome. win and loss keep a colour of their own so they still read as win and loss. */
+body.theme-mono #w{--bg:#17191c;--sheen:rgba(255,255,255,.035);
+  --ink:#f4f6f7;--ink2:#b9bfc4;--ink3:#e8ebed;--sub:#cfd4d8;--mute:#71787e;
+  --accent:#e7ebed;--accentline:rgba(231,235,237,.45);
+  --tileborder:#3b4147;--tile1:#25292d;--tile2:#202428;--tileline:rgba(231,235,237,.08);
+  --good:#8fe3b6;--goodDim:#7fd6a8;--up:#8fe3b6;--bad:#f07b8a;
+  --goodglow:rgba(143,227,182,.18);--badglow:rgba(240,123,138,.2);
+  --goodring:rgba(231,235,237,.5);--badring:rgba(240,123,138,.5);
+  --track:#34393e;--dim:#0b0d0f;--sweep:rgba(255,255,255,.10);--flare:rgba(255,255,255,.20);
+  --glow:rgba(255,255,255,.06);--scan:rgba(255,255,255,.06);--badflash:rgba(240,123,138,.4);
+  --msg:#f4bdc5;--scrim:rgba(23,25,28,.6);--wordshadow:rgba(0,0,0,.7)}
+/* tier: the accent is your rank's own colour */
+body.theme-tier #w{--bg:#0d1219;--sheen:rgba(255,255,255,.04);
+  --ink:#f3f7f8;--ink2:#b8c4d1;--ink3:#e6edf3;--sub:#d3dde6;--mute:#5c6b7d;
+  --accent:var(--c,#ff4655);--accentline:rgba(255,255,255,.22);
+  --tileborder:#2c3641;--tile1:#141c25;--tile2:#111820;--tileline:rgba(255,255,255,.06);
+  --good:#96f3bb;--goodDim:#71dea2;--up:#5ff2c8;--bad:#ff4d5e;
+  --goodglow:rgba(150,243,187,.22);--badglow:rgba(255,77,94,.24);
+  --goodring:rgba(150,243,187,.55);--badring:rgba(255,45,70,.6);
+  --track:#33404c;--dim:#04090e;--sweep:rgba(150,243,187,.16);--flare:rgba(150,243,187,.42);
+  --glow:rgba(150,243,187,.10);--scan:rgba(150,243,187,.09);--badflash:rgba(255,45,70,.5);
+  --msg:#ffb3bb;--scrim:rgba(20,29,39,.6);--wordshadow:rgba(2,7,12,.7)}
+/* quiet: darker and lower key, for a busy scene */
+body.theme-quiet #w{--bg:#080b0f;--sheen:rgba(255,255,255,.03);
+  --ink:#e6edf4;--ink2:#9dafc0;--ink3:#dbe4ec;--sub:#b7c5d2;--mute:#5f6d7b;
+  --accent:#c25a64;--accentline:rgba(194,90,100,.42);
+  --tileborder:#26313c;--tile1:#101821;--tile2:#0c1219;--tileline:rgba(150,200,255,.05);
+  --good:#84d8b1;--goodDim:#74c8a2;--up:#6fd3b0;--bad:#e2606f;
+  --goodglow:rgba(132,216,177,.18);--badglow:rgba(226,96,111,.2);
+  --goodring:rgba(132,216,177,.42);--badring:rgba(226,96,111,.45);
+  --track:#242e38;--dim:#03060a;--sweep:rgba(132,216,177,.09);--flare:rgba(132,216,177,.24);
+  --glow:rgba(132,216,177,.07);--scan:rgba(132,216,177,.05);--badflash:rgba(226,96,111,.35);
+  --msg:#f4b9c1;--scrim:rgba(10,14,19,.65);--wordshadow:rgba(0,0,0,.8)}
+#w{width:400px;height:182px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);
    clip-path:polygon(0 12px,12px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
 #w:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
-   background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 38%)}
+   background:linear-gradient(180deg,var(--sheen),transparent 38%)}
 /* red brackets on the two cut corners, drawn as strokes so they follow the 45s */
 .acc{position:absolute;z-index:5;pointer-events:none}
 .acc svg{display:block;overflow:visible}
+.acc svg path{stroke:var(--accent)}
 .acc.tl{left:0;top:0}
 .acc.br{right:0;bottom:0}
 /* two small pause bars, top right, same red at 75% */
 .bars{position:absolute;right:9px;top:8px;width:9px;height:9px;z-index:3}
-.bars:before,.bars:after{content:"";position:absolute;top:0;width:3.2px;height:9px;background:rgba(255,70,85,.75)}
+.bars:before,.bars:after{content:"";position:absolute;top:0;width:3.2px;height:9px;background:var(--accent);opacity:.75}
 .bars:before{left:0}.bars:after{right:0}
 /* emblem tile */
-#tile{position:absolute;left:15px;top:20px;width:94px;height:94px;border:1px solid #385747;border-radius:5px;
-   background:radial-gradient(circle at 50% 46%,#1a3329,#172923 75%);overflow:hidden;z-index:2}
+#tile{position:absolute;left:15px;top:20px;width:94px;height:94px;border:1px solid var(--tileborder);border-radius:5px;
+   background:radial-gradient(circle at 50% 46%,var(--tile1),var(--tile2) 75%);overflow:hidden;z-index:2}
 #tile img{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;object-fit:contain;opacity:0;transition:opacity .4s ease}
 #tile.on img{opacity:1}
-#tile i{position:absolute;background:rgba(120,220,170,.12);height:1px;width:58px;transform:rotate(-45deg)}
+#tile i{position:absolute;background:var(--tileline);height:1px;width:58px;transform:rotate(-45deg)}
 #tile i.d1{left:-10px;top:24px}
 #tile i.d2{right:-10px;bottom:20px}
 /* right column */
@@ -37,54 +96,54 @@ body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow
 #hdr .who{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;font-size:13px;letter-spacing:2.1px}
 #hdr .who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 #hdr .who em{flex:0 0 auto;white-space:nowrap}
-#hdr .who b{color:#ff4655;font-weight:700}
-#hdr .who em{font-style:normal;color:#d3dde6;font-size:11px;letter-spacing:1.6px}
+#hdr .who b{color:var(--accent);font-weight:700}
+#hdr .who em{font-style:normal;color:var(--sub);font-size:11px;letter-spacing:1.6px}
 #hdr .who em{margin-left:6px}
-#hdr .who em:before{content:"#";color:#5c6b7d;margin-right:2px}
-#hdr em{font-style:normal;color:#d3dde6;transition:color .3s}
-#rank{margin-top:3px;font-size:35px;line-height:1.0;font-weight:700;letter-spacing:3.2px;text-transform:uppercase;color:#f3f7f8;white-space:nowrap}
-#rating{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:#b8c4d1;white-space:nowrap}
-#rval{letter-spacing:0;text-transform:none;color:#e6edf3;white-space:nowrap}
-#rval b{font-size:19px;font-weight:700;color:#96f3bb}
-#rval i{font-style:normal;font-size:13px;color:#e6edf3}
-.bar{margin-top:6px;height:4px;background:#34424f;overflow:hidden}
-#fill{height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:#71dea2;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+#hdr .who em:before{content:"#";color:var(--mute);margin-right:2px}
+#hdr em{font-style:normal;color:var(--sub);transition:color .3s}
+#rank{margin-top:3px;font-size:35px;line-height:1.0;font-weight:700;letter-spacing:3.2px;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+#rating{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+#rval{letter-spacing:0;text-transform:none;color:var(--ink3);white-space:nowrap}
+#rval b{font-size:19px;font-weight:700;color:var(--good)}
+#rval i{font-style:normal;font-size:13px;color:var(--ink3)}
+.bar{margin-top:6px;height:4px;background:var(--track);overflow:hidden}
+#fill{height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:var(--goodDim);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 #stats{position:absolute;left:15px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;z-index:2}
 .stat{font-size:13px;opacity:.75;line-height:1.15;white-space:nowrap}
 .stat b{display:block;font-size:22px;opacity:1;line-height:1.15;letter-spacing:0}
-.stat b.up{color:#5ff2c8}
-.stat b.down{color:#ff4d5e}
+.stat b.up{color:var(--up)}
+.stat b.down{color:var(--bad)}
 .stat.pk{text-align:right}
 .stat.pk .pkrow{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:0;height:22px}
 .stat.pk img{height:22px;width:22px;object-fit:contain;flex:0 0 auto;opacity:0;transition:opacity .35s ease}
 .stat.pk img.on{opacity:1}
 .stat.pk b{display:inline-block;font-size:16px;line-height:1;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}
-#msg{position:absolute;left:125px;right:18px;bottom:2px;font-size:10px;color:#ffb3bb;opacity:.6;z-index:2}
+#msg{position:absolute;left:125px;right:18px;bottom:2px;font-size:10px;color:var(--msg);opacity:.6;z-index:2}
 /* ---------- idle layers ---------- */
 #glow,#wash,#burst,#redflash,#barflash{position:absolute;inset:0;pointer-events:none;z-index:1}
 #scan{position:absolute;left:0;right:0;top:0;height:40%;z-index:3;pointer-events:none;
-  background:linear-gradient(to bottom,transparent,rgba(150,243,187,.10),transparent)}
-#glow{background:radial-gradient(90% 120% at 12% 40%,rgba(113,222,162,.16),transparent 60%);animation:breathe 6s ease-in-out infinite alternate}
+  background:linear-gradient(to bottom,transparent,var(--scan),transparent)}
+#glow{background:radial-gradient(90% 120% at 12% 40%,var(--glow),transparent 60%);animation:breathe 6s ease-in-out infinite alternate}
 #scan{transform:translateY(-120%);animation:scan 7s linear 3.5s infinite}
 #barflash{background:linear-gradient(to bottom,rgba(255,255,255,.9),rgba(255,255,255,.4));opacity:0;z-index:2}
-#redflash{background:radial-gradient(120% 100% at 50% 50%,rgba(255,45,70,.5),rgba(255,45,70,0) 70%);opacity:0}
+#redflash{background:radial-gradient(120% 100% at 50% 50%,var(--badflash),transparent 70%);opacity:0}
 #wash{background:rgba(255,255,255,.5);opacity:0;mix-blend-mode:overlay}
 #burst{inset:auto;left:62px;top:67px;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;
-   border:2px solid #96f3bb;box-shadow:0 0 26px #96f3bb,inset 0 0 20px #96f3bb;opacity:0}
+   border:2px solid var(--good);box-shadow:0 0 26px var(--good),inset 0 0 20px var(--good);opacity:0}
 /* win / loss layers: transform and opacity only, nothing painted */
 #sweep,#flare,#dim,#edgepulse{position:absolute;pointer-events:none;opacity:0}
 #sweep{inset:0;z-index:4;transform:translateX(-110%);
-   background:linear-gradient(100deg,transparent 40%,rgba(150,243,187,.16) 50%,transparent 60%)}
+   background:linear-gradient(100deg,transparent 40%,var(--sweep) 50%,transparent 60%)}
 #flare{left:15px;top:20px;width:94px;height:94px;border-radius:50%;z-index:3;transform:scale(.7);
-   background:radial-gradient(circle,rgba(150,243,187,.42),rgba(150,243,187,0) 66%)}
-#dim{inset:0;z-index:3;background:#04090e}
-#edgepulse{inset:1px;z-index:4;border:2px solid var(--ec,rgba(255,45,70,.6));transform:scale(.99)}
+   background:radial-gradient(circle,var(--flare),transparent 66%)}
+#dim{inset:0;z-index:3;background:var(--dim)}
+#edgepulse{inset:1px;z-index:4;border:2px solid var(--ec,var(--badring));transform:scale(.99)}
 /* the victory / defeat word: the headline moment. arrives, holds a beat, clears. */
 #word{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;will-change:transform,opacity}
 #word b{font-size:62px;line-height:1;font-weight:700;letter-spacing:10px;padding-left:10px;text-transform:uppercase;
-   color:#96f3bb;text-shadow:0 2px 10px rgba(2,7,12,.7),0 0 30px rgba(150,243,187,.22)}
-.win #word b{color:#96f3bb;text-shadow:0 2px 10px rgba(2,7,12,.7),0 0 30px rgba(150,243,187,.22)}
-.loss #word b{color:#ff4d5e;text-shadow:0 2px 10px rgba(2,7,12,.7),0 0 30px rgba(255,77,94,.24)}
+   color:var(--good);text-shadow:0 2px 10px var(--wordshadow),0 0 30px var(--goodglow)}
+.win #word b{color:var(--good);text-shadow:0 2px 10px var(--wordshadow),0 0 30px var(--goodglow)}
+.loss #word b{color:var(--bad);text-shadow:0 2px 10px var(--wordshadow),0 0 30px var(--badglow)}
 @keyframes breathe{from{opacity:.5}to{opacity:1}}
 @keyframes scan{0%{transform:translateY(-120%)}70%,100%{transform:translateY(320%)}}
 @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -110,7 +169,7 @@ body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow
 .win #last{animation:popUp .95s cubic-bezier(.2,.8,.2,1)}
 .win #wl{animation:popNum .8s cubic-bezier(.2,.8,.2,1)}
 .win #flare{animation:flare .95s ease-out}
-.win #edgepulse{--ec:rgba(150,243,187,.55);animation:edgepulse .95s ease-out}
+.win #edgepulse{--ec:var(--goodring);animation:edgepulse .95s ease-out}
 /* the word carries the moment: the card dims behind it and the sweep and ring stay quiet underneath */
 .win #dim,.loss #dim{animation:dimWord 1.5s ease-out}
 .win #word,.loss #word{animation:wordHit 1.5s cubic-bezier(.2,.9,.25,1)}
@@ -135,7 +194,7 @@ body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow
 @keyframes burst{0%{opacity:0;transform:scale(.35)}25%{opacity:.9}100%{opacity:0;transform:scale(2.4)}}
 @keyframes wash{0%{opacity:0}18%{opacity:.3}100%{opacity:0}}
 @keyframes zoom{0%{transform:scale(.98)}60%{transform:scale(1.01)}100%{transform:scale(1)}}
-@keyframes hdrflash{0%,100%{color:#d3dde6}12%,74%{color:#96f3bb}}
+@keyframes hdrflash{0%,100%{color:var(--sub)}12%,74%{color:var(--good)}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* ---------- look controls ---------- */
 #wrap{transform:scale(var(--s,1));transform-origin:top left;opacity:var(--o,1)}
@@ -148,12 +207,21 @@ body.p-strip #rank{font-size:32px}
 body.p-strip #hdr{margin-top:8px}
 body.p-strip #rating{margin-top:10px}
 body.p-strip .bar{margin-top:9px}
-body.p-frame #w{background:transparent;border:1px solid rgba(255,70,85,.45)}
+body.p-frame #w{background:transparent;border:1px solid var(--accentline)}
 body.p-frame #w:after{display:none}
-body.p-frame .stat{background:rgba(23,33,45,.55)}
+body.p-frame .stat{background:var(--scrim)}
 body.no-panel #w{background:transparent}
 body.no-panel #w:after{display:none}
-body.no-panel .stat{background:rgba(23,33,45,.5)}
+body.no-panel .stat{background:var(--scrim)}
+/* frame and no-panel have no card behind them. The default keeps exactly the look it had; the other
+   themes carry a halo so their text still reads over whatever the game is doing behind it. */
+body.p-frame #w,body.no-panel #w{--halo:none}
+body.p-frame.theme-light #w,body.no-panel.theme-light #w{--halo:0 1px 3px rgba(255,255,255,.95),0 0 10px rgba(255,255,255,.85)}
+body.p-frame.theme-mono #w,body.no-panel.theme-mono #w{--halo:0 1px 3px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.75)}
+body.p-frame.theme-tier #w,body.no-panel.theme-tier #w{--halo:0 1px 3px rgba(2,7,12,.85),0 0 10px rgba(2,7,12,.7)}
+body.p-frame.theme-quiet #w,body.no-panel.theme-quiet #w{--halo:0 1px 3px rgba(2,7,12,.9),0 0 10px rgba(2,7,12,.8)}
+body.p-frame #rank,body.p-frame #hdr,body.p-frame #rating,body.p-frame #rval,body.p-frame .stat,
+body.no-panel #rank,body.no-panel #hdr,body.no-panel #rating,body.no-panel #rval,body.no-panel .stat{text-shadow:var(--halo)}
 /* setup panel, shown only when there is no Riot ID yet or with ?setup=1 */
 #setup{display:none;width:400px;background:#0d1620;border-left:4px solid #96f3bb;padding:14px 18px;margin-bottom:10px;font-size:13px}
 #setup.on{display:block}
@@ -217,6 +285,8 @@ let PRESET=String(pick("preset","card"));
 let SCALE=Math.min(1.6,Math.max(0.5,parseFloat(pick("scale",1))||1));
 let OPACITY=Math.min(1,Math.max(0.2,parseFloat(pick("opacity",1))||1));
 let PANEL=String(pick("panel","on"))!=="off";
+const THEMES=["dark","light","mono","tier","quiet"];
+let THEME=String(pick("theme","dark"));if(THEMES.indexOf(THEME)<0)THEME="dark";
 const RESET=Q.get("reset")==="1";
 const STORE="rank-"+NAME+TAG;
 if(Q.get("bg"))document.addEventListener("DOMContentLoaded",()=>document.body.style.background=Q.get("bg"));
@@ -230,11 +300,13 @@ function applyLook(o){
     if(typeof o.scale==="number")SCALE=Math.min(1.6,Math.max(0.5,o.scale));
     if(typeof o.opacity==="number")OPACITY=Math.min(1,Math.max(0.2,o.opacity));
     if(typeof o.panel==="boolean")PANEL=o.panel;
+    if(o.theme&&THEMES.indexOf(String(o.theme))>=0)THEME=String(o.theme);
   }
   const b=document.body;
   b.classList.remove("p-card","p-strip","p-frame");
   b.classList.add("p-"+(PRESET==="strip"?"strip":PRESET==="frame"?"frame":"card"));
   b.classList.toggle("no-panel",!PANEL);
+  THEMES.forEach(x=>b.classList.toggle("theme-"+x,x===THEME));
   const r=document.documentElement.style;
   r.setProperty("--s",String(SCALE));
   r.setProperty("--o",String(OPACITY));
