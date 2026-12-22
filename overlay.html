@@ -200,8 +200,18 @@ body.no-panel .stat{background:rgba(23,33,45,.5)}
 const $=id=>document.getElementById(id);
 const BAKED = {"name":"","tag":"","region":"ap","key":"","preset":"card","scale":1,"opacity":1,"panel":"on"};
 const Q=new URLSearchParams(location.search);
+const H=new URLSearchParams(location.hash.replace(/^#/,""));
+/* The key never belongs in the query string: the browser sends that to the server in the request line.
+   Anything that still puts it there (an old link, a pasted URL) is moved into the fragment on load and the
+   address bar is rewritten, so it is not re-sent on a refresh and does not sit in the URL bar. */
+if(Q.has("key")){
+  ["name","tag","region","key"].forEach(k=>{if(Q.has(k)&&!H.has(k))H.set(k,Q.get(k))});
+  Q.delete("key");
+  const q=Q.toString(),h=H.toString();
+  try{history.replaceState(null,"",location.pathname+(q?"?"+q:"")+(h?"#"+h:""))}catch(e){}
+}
 let SAVED=null;try{SAVED=JSON.parse(localStorage.getItem("valorant-overlay-config")||"null")}catch(e){}
-const pick=(k,d)=>Q.get(k)||BAKED[k]||(SAVED&&SAVED[k])||d;
+const pick=(k,d)=>H.get(k)||Q.get(k)||BAKED[k]||(SAVED&&SAVED[k])||d;
 const NAME=pick("name",""),TAG=pick("tag",""),REGION=pick("region","ap"),API_KEY=pick("key","");
 let PRESET=String(pick("preset","card"));
 let SCALE=Math.min(1.6,Math.max(0.5,parseFloat(pick("scale",1))||1));

@@ -82,7 +82,7 @@ button:disabled{opacity:.5;cursor:default}
       <li>Enter your Riot ID, tag and that key below.</li>
       <li>Press <b>Copy overlay URL</b> and paste it into an OBS <b>Browser</b> source.</li>
     </ol>
-    <p class="note">There is no account and no server here. Nothing you type leaves your browser except the request to the Riot stats API, your details are saved only in this browser, and your key only ever lives in this browser and in the overlay URL you hand to OBS.</p>
+    <p class="note">There is no account and no server here. Nothing you type leaves your browser except the request to the Riot stats API, and your details are saved only in this browser. Your key lives in this browser and in the overlay URL you hand to OBS, in the part after the <code>#</code> that browsers never send to a server.</p>
 
     <label for="name">Riot ID</label>
     <div class="idr"><input id="name" placeholder="YourName" autocomplete="off"><span>#</span><input id="tag" placeholder="0000" maxlength="5" autocomplete="off"></div>
@@ -143,7 +143,7 @@ button:disabled{opacity:.5;cursor:default}
     <div class="box">
       <h2>Overlay URL for OBS</h2>
       <input id="url" readonly placeholder="Fill in your Riot ID and key first">
-      <p class="warn">The key is sent in an Authorization header, not in the request address, so it stays out of request logs. It is still inside this overlay URL: anyone who gets the URL can use your key. Treat the URL itself as the secret. Don't post it, don't put it in a public repo, and don't put it in a public scene collection.</p>
+      <p class="warn">Your key sits in this URL after the <code>#</code>. Browsers never send that part of a URL to a server, so loading the page does not carry the key to GitHub or into their request logs. The page uses it only for the call to the Riot stats API, where it travels as an <code>Authorization</code> header. But anyone who has the URL has the key: a link you paste, an OBS scene collection you export, or a copy of the page you download carries it with them. Treat the URL itself as the secret. Don't post it, don't put it in a public repo, and don't put it in a shared scene collection.</p>
     </div>
 
     <div class="steps">
@@ -198,7 +198,8 @@ function read(){
 }
 function overlayURL(c){
   const u=new URL("overlay.html",location.href);
-  u.search=new URLSearchParams({
+  /* the key goes after the #, which the browser never sends to a server */
+  u.hash=new URLSearchParams({
     name:c.name,tag:c.tag,region:c.region,key:c.key,
     preset:c.preset,scale:String(c.scale),opacity:String(c.opacity),panel:c.panel
   }).toString();

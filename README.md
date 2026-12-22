@@ -20,7 +20,7 @@ If the site is ever down, **Download standalone file** builds one HTML file with
 
 ## Your key
 
-Your key is saved in your own browser and it is inside the overlay URL you give OBS. The page sends it in an `Authorization` header, not in the request address, so it stays out of request logs, but anyone who has that URL can use your key. Treat the URL as the secret: don't post it, don't put it in a public repo, and don't put it in a shared scene collection.
+Your key is saved in your own browser and it is inside the overlay URL you give OBS, in the part after the `#`. Browsers never send that part of a URL to a server, so loading the page does not carry the key to GitHub or into their request logs; the page uses it only for the call to the Riot stats API, where it travels as an `Authorization` header. But anyone who has that URL has your key: a link you paste, an OBS scene collection you export, or a copy of the page you download carries it with them. Treat the URL as the secret: don't post it, don't put it in a public repo, and don't put it in a shared scene collection.
 
 ## How it behaves
 
