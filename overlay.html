@@ -74,11 +74,17 @@ body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow
 /* win / loss layers: transform and opacity only, nothing painted */
 #sweep,#flare,#dim,#edgepulse{position:absolute;pointer-events:none;opacity:0}
 #sweep{inset:0;z-index:4;transform:translateX(-110%);
-   background:linear-gradient(100deg,transparent 40%,rgba(150,243,187,.34) 50%,transparent 60%)}
+   background:linear-gradient(100deg,transparent 40%,rgba(150,243,187,.16) 50%,transparent 60%)}
 #flare{left:15px;top:20px;width:94px;height:94px;border-radius:50%;z-index:3;transform:scale(.7);
-   background:radial-gradient(circle,rgba(150,243,187,.8),rgba(150,243,187,0) 66%)}
+   background:radial-gradient(circle,rgba(150,243,187,.42),rgba(150,243,187,0) 66%)}
 #dim{inset:0;z-index:3;background:#04090e}
-#edgepulse{inset:1px;z-index:4;border:2px solid var(--ec,rgba(255,45,70,.85));transform:scale(.99)}
+#edgepulse{inset:1px;z-index:4;border:2px solid var(--ec,rgba(255,45,70,.6));transform:scale(.99)}
+/* the victory / defeat word: the headline moment. arrives, holds a beat, clears. */
+#word{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;will-change:transform,opacity}
+#word b{font-size:62px;line-height:1;font-weight:700;letter-spacing:10px;padding-left:10px;text-transform:uppercase;
+   color:#96f3bb;text-shadow:0 2px 10px rgba(2,7,12,.7),0 0 30px rgba(150,243,187,.22)}
+.win #word b{color:#96f3bb;text-shadow:0 2px 10px rgba(2,7,12,.7),0 0 30px rgba(150,243,187,.22)}
+.loss #word b{color:#ff4d5e;text-shadow:0 2px 10px rgba(2,7,12,.7),0 0 30px rgba(255,77,94,.24)}
 @keyframes breathe{from{opacity:.5}to{opacity:1}}
 @keyframes scan{0%{transform:translateY(-120%)}70%,100%{transform:translateY(320%)}}
 @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -104,7 +110,12 @@ body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow
 .win #last{animation:popUp .95s cubic-bezier(.2,.8,.2,1)}
 .win #wl{animation:popNum .8s cubic-bezier(.2,.8,.2,1)}
 .win #flare{animation:flare .95s ease-out}
-.win #edgepulse{--ec:rgba(150,243,187,.85);animation:edgepulse .95s ease-out}
+.win #edgepulse{--ec:rgba(150,243,187,.55);animation:edgepulse .95s ease-out}
+/* the word carries the moment: the card dims behind it and the sweep and ring stay quiet underneath */
+.win #dim,.loss #dim{animation:dimWord 1.5s ease-out}
+.win #word,.loss #word{animation:wordHit 1.5s cubic-bezier(.2,.9,.25,1)}
+@keyframes wordHit{0%{opacity:0;transform:scale(1.30)}15%{opacity:1;transform:scale(1)}66%{opacity:1;transform:scale(1)}86%{opacity:0;transform:scale(1.05) translateY(-5px)}100%{opacity:0;transform:scale(1.05) translateY(-5px)}}
+@keyframes dimWord{0%{opacity:0}15%{opacity:.85}66%{opacity:.85}86%{opacity:0}100%{opacity:0}}
 @keyframes sweep{0%{opacity:0;transform:translateX(-110%)}12%{opacity:1}70%{opacity:.7}100%{opacity:0;transform:translateX(110%)}}
 @keyframes popUp{0%{transform:scale(.62);opacity:0}22%{transform:scale(1.04);opacity:1}45%,100%{transform:scale(1);opacity:1}}
 @keyframes popNum{0%{transform:scale(.8);opacity:.35}35%{transform:scale(1.07);opacity:1}100%{transform:scale(1);opacity:1}}
@@ -112,11 +123,9 @@ body{background:transparent;font-family:"RC700","Roboto Condensed","Arial Narrow
 @keyframes edgepulse{0%{opacity:0;transform:scale(.99)}16%{opacity:.9}100%{opacity:0;transform:scale(1.006)}}
 /* loss: the card dims and shakes, a red ring pulses round the edges, the change drops in red. ~1s. */
 .loss #w{animation:shake .8s cubic-bezier(.36,.07,.19,.97)}
-.loss #dim{animation:dim 1s ease-out}
 .loss #edgepulse{animation:edgepulse 1s ease-out}
 .loss #last{animation:popDrop .95s cubic-bezier(.4,0,.6,1)}
 @keyframes shake{0%,100%{transform:translateX(0)}10%{transform:translateX(-5px)}22%{transform:translateX(4px)}34%{transform:translateX(-3px)}46%{transform:translateX(2px)}58%{transform:translateX(-1px)}70%,100%{transform:translateX(0)}}
-@keyframes dim{0%{opacity:0}14%{opacity:.5}62%{opacity:.22}100%{opacity:0}}
 @keyframes popDrop{0%{transform:translateY(-4px) scale(.85);opacity:.15}24%{transform:none;opacity:1}100%{transform:none;opacity:1}}
 /* tier change */
 .tier #burst{animation:burst 1.5s cubic-bezier(.15,.7,.2,1) forwards}
@@ -169,7 +178,7 @@ body.no-panel .stat{background:rgba(23,33,45,.5)}
   <div class="st" id="s-st"></div>
 </div>
 <div id="wrap"><div id="w">
-  <div id="glow"></div><div id="wash"></div><div id="redflash"></div><div id="barflash"></div><div id="burst"></div><div id="sweep"></div><div id="flare"></div><div id="dim"></div><div id="edgepulse"></div>
+  <div id="glow"></div><div id="wash"></div><div id="redflash"></div><div id="barflash"></div><div id="burst"></div><div id="sweep"></div><div id="flare"></div><div id="dim"></div><div id="edgepulse"></div><div id="word"><b id="wordtxt"></b></div>
   <span class="acc tl"><svg width="60" height="60" viewBox="0 0 60 60"><path d="M0 50 L0 12 L12 0 L54 0" fill="none" stroke="#ff4655" stroke-width="2.5"/></svg></span>
   <span class="acc br"><svg width="60" height="60" viewBox="0 0 60 60"><path d="M60 28 L60 46 L46 60 L14 60" fill="none" stroke="#ff4655" stroke-width="2.5"/></svg></span>
   <span class="bars"></span>
@@ -258,7 +267,10 @@ function countTo(el,from,to){
   })(t0);
 }
 function fire(cls,ms){
-  const b=document.body;b.classList.remove("win","loss","tier");void b.offsetWidth;b.classList.add(cls);
+  const b=document.body;
+  const wt=$("wordtxt");
+  if(wt)wt.textContent=cls==="win"?"VICTORY":cls==="loss"?"DEFEAT":"";
+  b.classList.remove("win","loss","tier");void b.offsetWidth;b.classList.add(cls);
   clearTimeout(fire._t);
   if(!Q.get("at"))fire._t=setTimeout(()=>b.classList.remove(cls),ms);
 }
@@ -335,8 +347,8 @@ function show(c,peak,acct){
       const up=c.elo>prevElo;
       hdrWord(up?"RANK UP":"RANK DOWN",2600);
       fire("tier",1600);
-    } else if(d>0){fire("win",1050)}
-    else if(d<0){fire("loss",1050)}
+    } else if(d>0){fire("win",1650)}
+    else if(d<0){fire("loss",1650)}
   }
   const fromRR=prevElo!==null&&prevTier===tier?Math.max(0,Math.min(100,c.rr-d)):c.rr;
   s.elo=c.elo;s.tier=tier;s.time=Date.now();
@@ -400,12 +412,12 @@ function fireDemo(name){
   if(name==="win"){
     $("last").textContent="+19";$("last").className="up";
 $("wl").textContent="2 / 1";
-    fire("win",1050);return
+    fire("win",1650);return
   }
   if(name==="loss"){
     $("last").textContent="-14";$("last").className="down";
 $("wl").textContent="1 / 2";
-    fire("loss",1050);return
+    fire("loss",1650);return
   }
   if(name==="tier"){
     const rank=$("rank"),txt=rank.textContent,size=rank.style.fontSize;
@@ -447,7 +459,7 @@ if(TEST){
     setTimeout(()=>{
       if(TEST!=="none")fireDemo(TEST);
       setTimeout(()=>{
-        const els=[$("burst"),$("wash"),$("redflash"),$("barflash"),$("last"),$("sweep"),$("flare"),$("dim"),$("edgepulse"),$("wl"),$("peak"),$("rrnum"),$("w")];
+        const els=[$("burst"),$("wash"),$("redflash"),$("barflash"),$("last"),$("sweep"),$("flare"),$("dim"),$("edgepulse"),$("word"),$("wl"),$("peak"),$("rrnum"),$("w")];
         els.forEach(el=>{if(el){el.style.animationDelay=-AT+"s";el.style.animationPlayState="paused"}});
       },60);
     },TEST==="none"?200:300);
