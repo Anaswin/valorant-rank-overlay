@@ -10,7 +10,7 @@ Everything runs in your browser. No account, no server, nothing stored anywhere 
 2. Open the site, enter your Riot ID, tag, region and the key, then press **Save & test**. It calls the API once and tells you whether it worked.
 3. Press **Copy overlay URL** and paste it into OBS.
 
-Pick a preset, a theme, scale, opacity and panel while you are there, and use the three test buttons to watch a win, a loss and a rank up play in the preview before you go live. `dark` is the original look and stays the default; the theme you pick travels in the overlay URL, so OBS keeps it.
+Pick a preset, a theme, scale, opacity and panel while you are there, and use the three test buttons to watch a win, a loss and a rank up play in the preview before you go live. `dark` is the original look and stays the default; the theme you pick travels in the overlay URL, so OBS keeps it. A theme changes the card itself as well as its colours: `light` is a paper sheet with a hairline edge and a red letterhead line, `mono` is hard right angles inside one hairline frame with no glow, `tier` keeps the notch and draws a heavy border in your rank's colour, `quiet` drops the brackets for a soft rounded edge. The card stays 400x182 in every theme, so the OBS numbers never change.
 
 ## In OBS
 

@@ -72,6 +72,39 @@ body.theme-quiet #w{--bg:#080b0f;--sheen:rgba(255,255,255,.03);
    clip-path:polygon(0 12px,12px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
 #w:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
    background:linear-gradient(180deg,var(--sheen),transparent 38%)}
+/* ---------- theme card treatments: the card itself changes with the theme, not only its colours ---------- */
+/* dark is the design and does not move by a pixel. Every rule below is scoped to another theme. */
+/* light: a paper sheet. squarer corners, a hairline round the edge, a red letterhead line across the top. */
+body.theme-light #w{clip-path:none;border-radius:2px;
+  box-shadow:0 0 0 1px #9aabbd,inset 0 2px 0 var(--accent),0 1px 6px rgba(15,30,45,.18)}
+body.theme-light .acc{display:none}
+body.theme-light #stats .stat{opacity:1;color:var(--ink2)}
+body.theme-light #edgepulse{border-radius:2px}
+/* mono: hard right angles, one hairline frame, no glow and no scan. */
+body.theme-mono #w{clip-path:none;border-radius:0;box-shadow:0 0 0 1px #767d83}
+body.theme-mono #w:after{display:none}
+body.theme-mono .acc{display:none}
+body.theme-mono #glow,body.theme-mono #scan{display:none}
+body.theme-mono #edgepulse{border-radius:0}
+/* tier: the notch stays, and a heavy border in the rank's own colour traces the whole card. */
+#frame{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;display:none;overflow:visible}
+#frame path{fill:none;stroke:var(--accent);stroke-width:3;vector-effect:non-scaling-stroke}
+body.theme-tier #frame{display:block}
+body.theme-tier .acc{display:none}
+body.theme-tier #edgepulse{border-radius:0}
+/* quiet: no brackets, a soft rounded edge, and a vignette so the panel melts into the scene behind it. */
+body.theme-quiet #w{clip-path:none;border-radius:12px}
+body.theme-quiet #w:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:12px;
+  background:radial-gradient(120% 140% at 50% 45%,transparent 58%,rgba(3,6,10,.6) 100%)}
+body.theme-quiet .acc{display:none}
+body.theme-quiet #edgepulse{border-radius:11px}
+/* the loss number sits at 75% opacity, so the shipped red lands under 4.5:1 on the darker new panels. dark is untouched; the three dark-family themes get a lighter red for that number only. */
+body.theme-mono #last.down,body.theme-tier #last.down,body.theme-quiet #last.down{color:#ff8a96}
+/* frame and no-panel have no panel behind them, so the panel chrome (edge, letterhead line, vignette) is off there.
+   tier keeps its rank border in frame, since that preset is an outline anyway. */
+body.p-frame #w,body.no-panel #w{box-shadow:none}
+body.p-frame #w:before,body.no-panel #w:before{display:none}
+body.theme-tier.p-frame #w{border-color:transparent}
 /* red brackets on the two cut corners, drawn as strokes so they follow the 45s */
 .acc{position:absolute;z-index:5;pointer-events:none}
 .acc svg{display:block;overflow:visible}
@@ -249,6 +282,7 @@ body.no-panel #rank,body.no-panel #hdr,body.no-panel #rating,body.no-panel #rval
   <div id="glow"></div><div id="wash"></div><div id="redflash"></div><div id="barflash"></div><div id="burst"></div><div id="sweep"></div><div id="flare"></div><div id="dim"></div><div id="edgepulse"></div><div id="word"><b id="wordtxt"></b></div>
   <span class="acc tl"><svg width="60" height="60" viewBox="0 0 60 60"><path d="M0 50 L0 12 L12 0 L54 0" fill="none" stroke="#ff4655" stroke-width="2.5"/></svg></span>
   <span class="acc br"><svg width="60" height="60" viewBox="0 0 60 60"><path d="M60 28 L60 46 L46 60 L14 60" fill="none" stroke="#ff4655" stroke-width="2.5"/></svg></span>
+  <svg id="frame" viewBox="0 0 400 182" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M1.5 13 L13 1.5 L398.5 1.5 L398.5 166.5 L384.5 180.5 L1.5 180.5 Z"/></svg>
   <span class="bars"></span>
   <div id="tile"><i class="d1"></i><i class="d2"></i><div id="scan"></div><img id="emblemimg" alt=""></div>
   <div id="body">
