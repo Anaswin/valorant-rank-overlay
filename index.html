@@ -13,10 +13,13 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#080e14;color:#f2efe8;font-family:"Chakra Petch",Impact,sans-serif;min-height:100vh;padding:28px 20px 60px}
-.wrap{max-width:1000px;margin:0 auto;display:flex;gap:34px;flex-wrap:wrap;align-items:flex-start}
-h1{font-size:26px;letter-spacing:.02em;text-transform:uppercase;color:#5ff2c8;margin-bottom:6px}
-.sub{font-size:15px;opacity:.65;margin-bottom:22px;max-width:520px;line-height:1.45}
-.col{flex:1 1 420px;min-width:340px}
+.wrap{max-width:1100px;margin:0 auto;display:flex;gap:36px;flex-wrap:wrap;align-items:flex-start}
+h1{font-size:26px;letter-spacing:.02em;text-transform:uppercase;color:#5ff2c8;margin-bottom:8px}
+.sub{font-size:15px;opacity:.72;margin-bottom:14px;max-width:560px;line-height:1.5}
+.how{margin:0 0 10px 18px;font-size:14px;line-height:1.7;opacity:.8;max-width:560px}
+.how a{color:#5ff2c8}
+.note{font-size:13px;line-height:1.6;opacity:.55;max-width:560px;border-left:2px solid #ffffff1f;padding-left:12px;margin-bottom:8px}
+.col{flex:1 1 440px;min-width:340px}
 label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.55;margin:14px 0 4px}
 input,select{width:100%;background:#101a26;border:1px solid #ffffff24;color:#f2efe8;font:inherit;font-size:15px;padding:9px 11px;border-radius:2px;outline:none}
 input:focus,select:focus{border-color:#5ff2c8}
@@ -25,10 +28,18 @@ input:focus,select:focus{border-color:#5ff2c8}
 .idr span{opacity:.5}
 .chk{display:flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.04em;text-transform:none;opacity:.7;margin-top:8px;cursor:pointer}
 .chk input{width:auto}
+.sect{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.5;margin:26px 0 4px;border-top:1px solid #ffffff14;padding-top:14px;font-weight:500}
+.hint{font-size:12px;opacity:.45;margin-top:6px;line-height:1.5}
+.rowv{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 0}
+.rowv label{margin:0}
+.rowv b{font-size:12px;opacity:.7;font-weight:500;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;height:4px;background:#ffffff1f;border:0;padding:0;margin:10px 0 2px;border-radius:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:#5ff2c8;cursor:pointer;border-radius:0}
 .btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 button{background:#5ff2c8;color:#08121a;border:0;font:inherit;font-weight:700;font-size:14px;letter-spacing:.04em;padding:10px 18px;cursor:pointer;border-radius:2px}
 button.ghost{background:transparent;color:#5ff2c8;border:1px solid #5ff2c855}
 button:active{transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:default}
 #status{font-size:14px;margin-top:12px;min-height:1.2em;line-height:1.4}
 #status.ok{color:#5ff2c8}#status.bad{color:#ffb3bb}
 .box{margin-top:26px;background:#0d1620;border-left:3px solid #5ff2c8;padding:14px 16px}
@@ -40,20 +51,27 @@ button:active{transform:translateY(1px)}
 .steps ol{margin-left:18px}
 .steps code{background:#101a26;padding:1px 5px;border-radius:2px;font-size:13px}
 .preview{position:sticky;top:24px}
-.pv-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.5;margin-bottom:8px}
-.frame{background:#0b1219;border:1px dashed #ffffff1f;padding:10px;width:480px;max-width:100%}
-iframe{width:480px;height:240px;border:0;display:block;background:transparent;max-width:100%;overflow:hidden}
-@media (max-width:860px){.frame,iframe{width:100%}}
+.pv-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.5;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px}
+.pv-label i{font-style:normal;opacity:.7;text-transform:none;letter-spacing:0}
+.pvbox{background:#0b1219;border:1px dashed #ffffff1f;padding:10px;width:500px;max-width:100%;overflow:hidden;box-sizing:content-box}
+#pvwrap{transform-origin:top left}
+#pv{border:0;display:block;background:transparent;overflow:hidden}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="col">
-    <h1>Rank overlay</h1>
-    <p class="sub">Set your Riot ID once, then paste the overlay URL into OBS. The card is yours; this page just feeds it your details.</p>
+    <h1 id="site">Rank Overlay</h1>
+    <p class="sub">A rank card for your Valorant stream: your rank, RR, last game, session record and your last few competitive results, on screen over the game.</p>
+    <ol class="how">
+      <li>Get a free API key at <a href="https://api.henrikdev.xyz/dashboard" target="_blank" rel="noreferrer">api.henrikdev.xyz/dashboard</a> (Discord sign-in).</li>
+      <li>Enter your Riot ID, tag and that key below.</li>
+      <li>Press <b>Copy overlay URL</b> and paste it into an OBS <b>Browser</b> source.</li>
+    </ol>
+    <p class="note">There is no account and no server here. Nothing you type leaves your browser except the request to the Riot stats API, your details are saved only in this browser, and your key only ever lives in this browser and in the overlay URL you hand to OBS.</p>
 
     <label for="name">Riot ID</label>
-    <div class="idr"><input id="name" placeholder="Caped Baldy" autocomplete="off"><span>#</span><input id="tag" placeholder="ANSU" maxlength="5" autocomplete="off"></div>
+    <div class="idr"><input id="name" placeholder="YourName" autocomplete="off"><span>#</span><input id="tag" placeholder="0000" maxlength="5" autocomplete="off"></div>
 
     <label for="region">Region</label>
     <select id="region">
@@ -65,9 +83,36 @@ iframe{width:480px;height:240px;border:0;display:block;background:transparent;ma
       <option value="br">br - Brazil</option>
     </select>
 
+    <label for="hist">Match pills</label>
+    <select id="hist">
+      <option value="1">1 match</option>
+      <option value="2">2 matches</option>
+      <option value="3" selected>3 matches</option>
+      <option value="4">4 matches</option>
+      <option value="5">5 matches</option>
+    </select>
+
     <label for="key">HenrikDev API key</label>
     <input id="key" type="password" placeholder="paste your key" autocomplete="off">
     <label class="chk"><input type="checkbox" id="showkey"> show key</label>
+
+    <div class="sect">Look</div>
+
+    <label for="preset">Preset</label>
+    <select id="preset">
+      <option value="card">Card - the full card</option>
+      <option value="strip">Strip - one line, for a corner</option>
+      <option value="frame">Frame - outline only, no panel</option>
+    </select>
+    <p class="hint">Every preset takes its colour from your rank, so the card always matches your tier.</p>
+
+    <div class="rowv"><label for="scale">Scale</label><b id="scalev">100%</b></div>
+    <input id="scale" type="range" min="50" max="150" step="5" value="100">
+
+    <div class="rowv"><label for="opacity">Opacity</label><b id="opacityv">100%</b></div>
+    <input id="opacity" type="range" min="30" max="100" step="5" value="100">
+
+    <label class="chk"><input type="checkbox" id="panel" checked> Panel background</label>
 
     <div class="btns">
       <button id="save">Save &amp; test</button>
@@ -79,7 +124,7 @@ iframe{width:480px;height:240px;border:0;display:block;background:transparent;ma
     <div class="box">
       <h2>Overlay URL for OBS</h2>
       <input id="url" readonly placeholder="Fill in your Riot ID and key first">
-      <p class="warn">Anyone with this URL can use your API key. Keep it private, don't post it, and don't put it in a public repo or a public scene collection.</p>
+      <p class="warn">The key is sent in an Authorization header, not in the request address, so it stays out of request logs. It is still inside this overlay URL: anyone who gets the URL can use your key. Treat the URL itself as the secret. Don't post it, don't put it in a public repo, and don't put it in a public scene collection.</p>
     </div>
 
     <div class="steps">
@@ -87,51 +132,143 @@ iframe{width:480px;height:240px;border:0;display:block;background:transparent;ma
       <ol>
         <li>Add a <b>Browser</b> source.</li>
         <li>Leave <b>Local file</b> unticked, paste the overlay URL into <b>URL</b>.</li>
-        <li>Width <code>460</code>, height <code>220</code>. Tick <b>Shutdown source when not visible</b> off.</li>
-        <li>Scale it down in the scene to taste (60% is about right for 1080p), then drag it where you want it.</li>
+        <li>Width <code id="obsw">460</code>, height <code id="obsh">250</code>. Tick <b>Shutdown source when not visible</b> off.</li>
+        <li>Scale it down in the scene to taste, then drag it where you want it.</li>
       </ol>
     </div>
   </div>
 
   <div class="col preview">
-    <div class="pv-label">Live preview</div>
-    <div class="frame"><iframe id="pv" scrolling="no" src="overlay.html" title="Overlay preview"></iframe></div>
-    <div class="steps" style="margin-top:18px">
+    <div class="pv-label"><span>Live preview</span><i id="pvnote"></i></div>
+    <div class="pvbox" id="pvbox"><div id="pvwrap"><iframe id="pv" scrolling="no" title="Overlay preview"></iframe></div></div>
+    <div class="btns">
+      <button id="t-win" class="ghost">Test win</button>
+      <button id="t-loss" class="ghost">Test loss</button>
+      <button id="t-tier" class="ghost">Test rank up</button>
+    </div>
+    <div class="steps" style="margin-top:22px">
       <h2>No internet in OBS, or hosting dies?</h2>
-      <p style="font-size:14px;line-height:1.6">Download a single file with your details already inside it and point OBS at that instead (Browser source, <b>Local file</b> ticked).</p>
+      <p style="font-size:14px;line-height:1.6">Download a single file with your details and look already inside it, and point OBS at that instead (Browser source, <b>Local file</b> ticked).</p>
       <div class="btns"><button id="dl" class="ghost">Download standalone file</button></div>
     </div>
   </div>
 </div>
 <script>
+const SITE="Rank Overlay";          /* the product name lives here, and nowhere else */
 const $=id=>document.getElementById(id);
 const KEY="valorant-overlay-config";
-const origin=location.origin+location.pathname.replace(/[^/]*$/,"");
+const BASEH={card:250,strip:150,frame:252};
 let cfg=null;
 try{cfg=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
-if(cfg){$("name").value=cfg.name||"";$("tag").value=cfg.tag||"";$("region").value=cfg.region||"ap";$("key").value=cfg.key||"";}
+
+document.title=SITE;
+$("site").textContent=SITE;
 
 function read(){
-  return {name:$("name").value.trim(),tag:$("tag").value.trim().replace(/^#/,""),region:$("region").value,key:$("key").value.trim()};
+  return {
+    name:$("name").value.trim(),
+    tag:$("tag").value.trim().replace(/^#/,""),
+    region:$("region").value,
+    key:$("key").value.trim(),
+    hist:parseInt($("hist").value,10)||3,
+    preset:$("preset").value,
+    scale:(parseInt($("scale").value,10)||100)/100,
+    opacity:(parseInt($("opacity").value,10)||100)/100,
+    panel:$("panel").checked?"on":"off"
+  };
 }
 function overlayURL(c){
   const u=new URL("overlay.html",location.href);
-  u.search=new URLSearchParams({name:c.name,tag:c.tag,region:c.region,key:c.key}).toString();
+  u.search=new URLSearchParams({
+    name:c.name,tag:c.tag,region:c.region,key:c.key,hist:String(c.hist),
+    preset:c.preset,scale:String(c.scale),opacity:String(c.opacity),panel:c.panel
+  }).toString();
   return u.toString();
 }
-function refresh(c){
-  const ok=c.name&&c.tag&&c.key;
-  $("url").value=ok?overlayURL(c):"";
-  $("pv").src=ok?overlayURL(c):"overlay.html?demo=1";
+function demoURL(c){
+  const u=new URL("overlay.html",location.href);
+  u.search=new URLSearchParams({
+    demo:"1",hist:String(c.hist),preset:c.preset,scale:String(c.scale),opacity:String(c.opacity),panel:c.panel
+  }).toString();
+  return u.toString();
 }
-function say(text,good){$("status").textContent=text;$("status").className=good?"ok":"bad"}
+function sizeFor(c){
+  return {w:Math.round(460*c.scale),h:Math.round((BASEH[c.preset]||250)*c.scale)};
+}
+function say(t,good){$("status").textContent=t;$("status").className=good?"ok":"bad"}
 function errText(st){
   if(st===401||st===403)return "The API rejected the key ("+st+"). Check the key is copied whole.";
   if(st===404)return "Riot ID not found (404). Check the name, the tag and the region.";
   if(st===429)return "Rate limited (429). The key works but it is out of requests for now.";
   return "The API answered with error "+st+".";
 }
+/* the preview is the same page OBS gets, at the real source size, shrunk to fit the column */
+function fit(){
+  const c=read(), {w,h}=sizeFor(c);
+  const f=$("pv"), wrap=$("pvwrap"), box=$("pvbox");
+  f.style.width=w+"px"; f.style.height=h+"px";
+  const k=Math.min(1,470/w);
+  wrap.style.transform="scale("+k+")";
+  wrap.style.width=(w*k)+"px";
+  wrap.style.height=(h*k)+"px";
+  box.style.height=(h*k+20)+"px";
+  $("obsw").textContent=w; $("obsh").textContent=h;
+  $("pvnote").textContent=(c.name&&c.tag&&c.key)?"your card":"sample card";
+}
+let loadedSig="", reloadT=null;
+function sig(c){return [c.name,c.tag,c.region,c.hist,c.key].join("|")}
+function loadPreview(force){
+  const c=read(), s=sig(c);
+  if(!force&&s===loadedSig)return;
+  loadedSig=s;
+  $("pv").src=(c.name&&c.tag&&c.key)?overlayURL(c):demoURL(c);
+}
+function liveLook(){
+  const c=read(), f=$("pv");
+  try{
+    const st=f.contentWindow&&f.contentWindow.__studio;
+    if(st)st.look({preset:c.preset,scale:c.scale,opacity:c.opacity,panel:c.panel==="on"});
+  }catch(e){}
+}
+function refreshURL(){
+  const c=read();
+  $("url").value=(c.name&&c.tag&&c.key)?overlayURL(c):"";
+  fit();
+}
+function onLook(){liveLook();refreshURL()}
+function onIdentity(){
+  refreshURL();
+  clearTimeout(reloadT);
+  reloadT=setTimeout(()=>loadPreview(false),800);
+}
+
+if(cfg){
+  $("name").value=cfg.name||"";$("tag").value=cfg.tag||"";$("region").value=cfg.region||"ap";
+  $("key").value=cfg.key||"";$("hist").value=String(cfg.hist||3);
+  $("preset").value=cfg.preset||"card";
+  $("scale").value=String(Math.round((cfg.scale||1)*100));
+  $("opacity").value=String(Math.round((cfg.opacity||1)*100));
+  $("panel").checked=cfg.panel!=="off";
+}
+$("scalev").textContent=$("scale").value+"%";
+$("opacityv").textContent=$("opacity").value+"%";
+
+["name","tag","key"].forEach(id=>$(id).addEventListener("input",onIdentity));
+$("region").addEventListener("change",onIdentity);
+$("hist").addEventListener("change",onIdentity);
+$("preset").addEventListener("change",onLook);
+$("panel").addEventListener("change",onLook);
+$("scale").addEventListener("input",()=>{$("scalev").textContent=$("scale").value+"%";onLook()});
+$("opacity").addEventListener("input",()=>{$("opacityv").textContent=$("opacity").value+"%";onLook()});
 $("showkey").onchange=e=>{$("key").type=e.target.checked?"text":"password"};
+$("pv").addEventListener("load",()=>{fit();liveLook()});
+
+$("t-win").onclick=()=>fire("win");
+$("t-loss").onclick=()=>fire("loss");
+$("t-tier").onclick=()=>fire("tier");
+function fire(n){
+  try{$("pv").contentWindow.__studio.fire(n)}catch(e){say("The preview is still loading.",false)}
+}
 
 $("save").onclick=async()=>{
   const c=read();
@@ -139,19 +276,20 @@ $("save").onclick=async()=>{
   say("Checking with the API...",true);
   $("save").disabled=true;
   try{
-    const r=await fetch("https://api.henrikdev.xyz/valorant/v3/mmr/"+encodeURIComponent(c.region)+"/pc/"+encodeURIComponent(c.name)+"/"+encodeURIComponent(c.tag)+"?api_key="+encodeURIComponent(c.key));
+    /* the key goes in an Authorization header, not in the request address */
+    const r=await fetch("https://api.henrikdev.xyz/valorant/v3/mmr/"+encodeURIComponent(c.region)+"/pc/"+encodeURIComponent(c.name)+"/"+encodeURIComponent(c.tag),{headers:{Authorization:c.key,Accept:"application/json"}});
     if(!r.ok)throw new Error(errText(r.status));
     const j=await r.json();
     const cur=j&&j.data&&j.data.current;
     if(!cur)throw new Error("The API answered but there was no rank in it.");
-    say("Works. "+cur.tier.name+", "+cur.rr+" RR. Saved.",true);
+    say("Works. "+cur.tier.name+", "+cur.rr+" RR. Saved in this browser.",true);
     localStorage.setItem(KEY,JSON.stringify(c));
-    refresh(c);
+    loadPreview(true);
   }catch(e){
-    say(e.message+" Saved anyway, but the overlay will show that error until it works.",false);
+    say(e.message+" Saved anyway, but the card will stay quiet until it works.",false);
     localStorage.setItem(KEY,JSON.stringify(c));
-    refresh(c);
-  }finally{$("save").disabled=false}
+    loadPreview(true);
+  }finally{$("save").disabled=false;refreshURL()}
 };
 
 $("copy").onclick=async()=>{
@@ -162,7 +300,11 @@ $("copy").onclick=async()=>{
   try{await navigator.clipboard.writeText(url);say("Overlay URL copied. Paste it into the OBS Browser source.",true)}
   catch(e){$("url").select();say("Copy the URL from the box above (it is selected).",true)}
 };
-$("open").onclick=()=>{const c=read();if(!c.name||!c.tag||!c.key){say("Fill in your Riot ID and key first.",false);return}window.open(overlayURL(c),"_blank")};
+$("open").onclick=()=>{
+  const c=read();
+  if(!c.name||!c.tag||!c.key){say("Fill in your Riot ID and key first.",false);return}
+  window.open(overlayURL(c),"_blank");
+};
 
 $("dl").onclick=async()=>{
   const c=read();
@@ -171,16 +313,18 @@ $("dl").onclick=async()=>{
     const r=await fetch("overlay.html",{cache:"no-store"});
     if(!r.ok)throw new Error("could not read overlay.html");
     let src=await r.text();
-    src=src.replace(/const BAKED = \{[\s\S]*?\};/,'const BAKED = '+JSON.stringify(c)+';');
+    src=src.replace(/const BAKED = \{[\s\S]*?\};/,"const BAKED = "+JSON.stringify(c)+";");
     const a=document.createElement("a");
     a.href=URL.createObjectURL(new Blob([src],{type:"text/html"}));
-    a.download="valorant-rank-overlay.html";
+    a.download="rank-overlay.html";
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-    say("Downloaded valorant-rank-overlay.html. Open it in Chrome to check, then point OBS at it as a local file.",true);
+    say("Downloaded rank-overlay.html with your details and look inside it. Open it in Chrome to check, then point OBS at it as a local file.",true);
   }catch(e){say("Could not build the file: "+e.message+". Use the overlay URL instead.",false)}
 };
 
-refresh(cfg||{name:"",tag:"",region:"ap",key:""});
+refreshURL();
+loadPreview(true);
+fit();
 </script>
 </body></html>
