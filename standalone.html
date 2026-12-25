@@ -264,6 +264,65 @@ body.no-panel #rank,body.no-panel #hdr,body.no-panel #rating,body.no-panel #rval
 #setup .idr{display:flex;gap:6px;align-items:center}
 #setup button{margin-top:10px;background:#96f3bb;color:#08121a;border:0;font:inherit;font-weight:700;padding:7px 14px;cursor:pointer}
 #setup .st{font-size:12px;color:#ffb3bb;margin-top:6px;min-height:1em}
+
+*{animation:none!important;transition:none!important}
+#hdr{position:absolute!important;left:-110px!important;right:0!important;top:12px!important;width:auto!important;margin:0!important;gap:0!important}
+body.theme-terminal #hdr{top:20px!important}
+body.theme-orb #hdr{top:2px!important}
+#hdr .who{display:flex!important;width:100%!important;font-size:25px!important;letter-spacing:1.1px!important;margin:0!important;z-index:5!important}
+body.theme-terminal #hdr .who{font-size:25px!important;letter-spacing:-.5px!important}
+#hdr .who em{font-size:21px!important;letter-spacing:1.6px!important;margin-left:6px!important}
+#hdr .who em:before{margin-right:3px!important}
+#rank{margin-top:44px!important;font-size:40px!important;line-height:1!important;letter-spacing:2px!important}
+body.theme-terminal #rank{margin-top:52px!important;font-size:38px!important;letter-spacing:1.5px!important}
+body.theme-orb #body{top:12px!important}
+body.theme-orb #rank{margin-top:26px!important}
+#rank[style*="29px"]{font-size:34px!important}
+body.theme-terminal #rank[style*="29px"]{font-size:32px!important}
+body.p-strip #rank{font-size:40px!important}
+body.p-strip #rank[style*="29px"]{font-size:34px!important}
+body.p-strip.theme-terminal #rank{font-size:38px!important}
+body.p-strip.theme-terminal #rank[style*="29px"]{font-size:32px!important}
+#rating{margin-top:2px!important;font-size:12px!important;letter-spacing:1.8px!important}
+#rval b{font-size:24px!important}
+#rval i{font-size:15px!important}
+.bar{margin-top:1px!important;height:5px!important}
+body.theme-hud #rating,body.theme-arcade #rating,body.theme-ribbon #rating{margin-top:0!important}
+body.theme-hud .bar,body.theme-ribbon .bar{margin-top:1px!important}
+body.theme-arcade .bar{margin-top:0!important;height:4px!important}
+body.theme-ribbon .bar{margin-top:0!important;height:4px!important}
+body.theme-terminal #rating{margin-top:0!important;font-size:11px!important;letter-spacing:1.4px!important}
+body.theme-terminal #rval b{font-size:22px!important}
+body.theme-terminal #rval i{font-size:14px!important}
+body.theme-terminal .bar{margin-top:0!important;height:4px!important}
+#stats{bottom:12px!important}
+.stat{font-size:14px!important;line-height:1.1!important}
+.stat b{font-size:24px!important;line-height:1.1!important}
+.stat.pk b{font-size:18px!important;letter-spacing:.3px!important}
+.stat.pk .pkrow{height:26px!important}
+.stat.pk img{height:24px!important;width:24px!important}
+body.theme-terminal .stat{font-size:13px!important}
+body.theme-terminal .stat b{font-size:22px!important}
+body.theme-terminal .stat.pk b{font-size:18px!important}
+body.theme-terminal .stat.pk .pkrow{height:24px!important}
+body.theme-terminal .stat.pk img{height:22px!important;width:22px!important}
+body.theme-ribbon:not(.p-frame):not(.no-panel) #stats{padding-top:2px!important;padding-bottom:4px!important}
+#msg{bottom:1px!important;font-size:10px!important}
+#tile{top:44px!important;width:70px!important;height:70px!important}
+body.theme-terminal #tile{top:51px!important;width:64px!important;height:64px!important}
+#tile img{width:48px!important;height:48px!important;margin:-24px 0 0 -24px!important}
+body.theme-terminal #tile img{width:44px!important;height:44px!important;margin:-22px 0 0 -22px!important}
+#tile i{width:44px!important}
+#tile i.d1{left:-8px!important}
+#tile i.d2{right:-8px!important}
+.bars{top:0!important}
+body.theme-terminal .bars{top:0!important}
+body.theme-orb #body{background:transparent!important;border:0!important;box-shadow:none!important}
+body.theme-orb #body:before{content:""!important;position:absolute!important;left:0!important;right:0!important;top:33px!important;bottom:8px!important;z-index:0!important;pointer-events:none!important;border-radius:12px!important;background:rgba(11,16,24,.84)!important;border:1px solid rgba(95,242,200,.24)!important;box-shadow:0 6px 20px rgba(0,0,0,.45)!important}
+body.theme-orb #rank,body.theme-orb #rating,body.theme-orb .bar{position:relative!important;z-index:1!important}
+
+body.theme-dossier #rating{margin-top:0!important}
+
 </style>
 </head>
 <body>
