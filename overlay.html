@@ -475,7 +475,7 @@ body.theme-terminal #hdr{
   margin-top:22px;font-family:ui-monospace,"Cascadia Code","Fira Code",Menlo,Consolas,monospace;
   font-size:10px;letter-spacing:.8px;text-transform:none;
 }
-body.theme-terminal #hdr .who{font-size:16px;letter-spacing:.5px}
+body.theme-terminal #hdr .who{font-size:17px;letter-spacing:0px}
 body.theme-terminal #hdr .who b{color:#7ee787}
 body.theme-terminal #hdr .who b:before{content:"$ ";color:#58a6ff}
 body.theme-terminal #rank:after{
@@ -556,8 +556,8 @@ body.theme-mono #tile.on img{animation:none}
 /* right column */
 #body{position:absolute;left:125px;right:18px;top:0;z-index:2}
 #hdr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:20px;font-size:10px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;white-space:nowrap}
-/* the Riot ID line sits at 17px, so its line box is 5px taller than the row the header used to take. the negative bottom margin hands that 5px back, which keeps the rank, rating and bar below it on their exact original lines. */
-#hdr .who{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;font-size:17px;letter-spacing:2.1px;margin-bottom:-5px}
+/* The Riot ID line is 18px; the negative margin offsets its taller line box so the rank, rating and bar stay in place. */
+#hdr .who{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;font-size:18px;letter-spacing:1.6px;margin-bottom:-6px}
 #hdr .who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 #hdr .who em{flex:0 0 auto;white-space:nowrap}
 #hdr .who b{color:var(--accent);font-weight:700}
