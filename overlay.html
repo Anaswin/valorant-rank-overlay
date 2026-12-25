@@ -344,7 +344,16 @@ body.theme-orb #w{
   --track:rgba(255,255,255,.14);--dim:#060a10;--sweep:rgba(95,242,200,.18);--flare:rgba(95,242,200,.45);
   --glow:transparent;--scan:transparent;--badflash:rgba(255,60,80,.4);
   --msg:#ffb8c2;--scrim:rgba(11,16,24,.84);--wordshadow:rgba(2,6,12,.9);
-  clip-path:none;border-radius:0;background:transparent;box-shadow:none;overflow:visible;
+  clip-path:none;border-radius:14px;background:transparent;border:1.5px solid rgba(95,242,200,.45);
+  box-shadow:inset 0 0 0 1px rgba(255,70,85,.18),0 0 18px rgba(95,242,200,.14);overflow:hidden;
+}
+body.theme-orb.win #w,body.theme-orb.tier #w{
+  border-color:rgba(95,242,200,.88);
+  box-shadow:inset 0 0 0 1px rgba(95,242,200,.30),0 0 22px rgba(95,242,200,.24);
+}
+body.theme-orb.loss #w{
+  border-color:rgba(255,77,94,.88);
+  box-shadow:inset 0 0 0 1px rgba(255,77,94,.30),0 0 22px rgba(255,77,94,.24);
 }
 body.theme-orb #w:after,body.theme-orb .acc,body.theme-orb .bars,body.theme-orb #glow,body.theme-orb #scan{display:none}
 body.theme-orb #w:before{
@@ -365,18 +374,18 @@ body.theme-orb #tile:after{
 }
 body.theme-orb #tile i{display:none}
 body.theme-orb #body{
-  left:122px;right:6px;top:8px;padding:6px 14px 8px;border-radius:14px;
-  background:rgba(11,16,24,.84);border:1px solid rgba(255,255,255,.14);
+  left:122px;right:10px;top:8px;padding:6px 14px 8px;border-radius:12px;
+  background:rgba(11,16,24,.84);border:1px solid rgba(95,242,200,.24);
   box-shadow:0 6px 20px rgba(0,0,0,.45);
 }
 body.theme-orb #hdr{margin-top:0}
 body.theme-orb #rating{margin-top:5px}
 body.theme-orb .bar{margin-top:5px;height:5px;border-radius:999px}
 body.theme-orb #fill{border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--good))}
-body.theme-orb #stats{bottom:15px}
+body.theme-orb #stats{left:12px;right:10px;bottom:14px}
 body.theme-orb .stat{
   opacity:1;color:var(--ink2);background:rgba(11,16,24,.84);
-  border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:2px 10px;
+  border:1px solid rgba(95,242,200,.24);border-radius:10px;padding:2px 10px;
 }
 body.theme-orb #msg{bottom:1px}
 body.theme-orb #edgepulse{border-radius:14px}
@@ -424,6 +433,76 @@ body.theme-chroma #fill{
 body.theme-chroma .stat{opacity:1;color:var(--ink2)}
 body.theme-chroma #edgepulse{border-radius:9px}
 
+/* terminal: developer IDE shell with title bar, traffic-light dots, monospace prompt, blinking cursor */
+body.theme-terminal #w{
+  --bg:#0d1117;--sheen:rgba(88,166,255,.03);
+  --ink:#e6edf3;--ink2:#8b949e;--ink3:#c9d1d9;--sub:#a5d6ff;--mute:#6e7681;
+  --accent:#58a6ff;--accentline:rgba(88,166,255,.45);
+  --tileborder:#30363d;--tile1:#161b22;--tile2:#090c10;--tileline:rgba(88,166,255,.12);
+  --good:#3fb950;--goodDim:#3fb950;--up:#56d364;--bad:#ff7b72;
+  --goodglow:rgba(63,185,80,.26);--badglow:rgba(255,123,114,.26);
+  --goodring:rgba(63,185,80,.65);--badring:rgba(255,123,114,.65);
+  --track:#21262d;--dim:#05070a;--sweep:rgba(88,166,255,.16);--flare:rgba(63,185,80,.40);
+  --glow:rgba(88,166,255,.10);--scan:rgba(63,185,80,.08);--badflash:rgba(255,100,90,.42);
+  --msg:#ffa198;--scrim:rgba(13,17,23,.82);--wordshadow:rgba(2,4,8,.9);
+  clip-path:none;border-radius:8px;border:1.5px solid rgba(88,166,255,.62);
+  box-shadow:inset 0 0 0 1px rgba(63,185,80,.18),inset 0 1px 0 rgba(165,214,255,.22),0 0 16px rgba(88,166,255,.18);
+}
+body.theme-terminal.win #w,body.theme-terminal.tier #w{
+  border-color:rgba(63,185,80,.88);
+  box-shadow:inset 0 0 0 1px rgba(63,185,80,.32),0 0 20px rgba(63,185,80,.24);
+}
+body.theme-terminal.loss #w{
+  border-color:rgba(255,123,114,.88);
+  box-shadow:inset 0 0 0 1px rgba(255,123,114,.32),0 0 20px rgba(255,123,114,.24);
+}
+body.theme-terminal #w:before{
+  content:"";position:absolute;left:0;right:0;top:0;height:18px;z-index:2;pointer-events:none;
+  background:#161b22;border-bottom:1px solid #30363d;
+}
+body.theme-terminal .acc{display:none}
+body.theme-terminal .bars{right:10px;top:6px;width:24px;height:6px;animation:none}
+body.theme-terminal .bars:before{
+  left:0;width:6px;height:6px;border-radius:50%;background:#ff5f56;opacity:.9;
+  box-shadow:9px 0 0 #ffbd2e,18px 0 0 #27c93f;
+}
+body.theme-terminal .bars:after{display:none}
+body.theme-terminal #tile{
+  top:23px;border-radius:6px;border:1px solid #30363d;
+  box-shadow:inset 0 0 14px rgba(88,166,255,.08);
+}
+body.theme-terminal #hdr{
+  margin-top:22px;font-family:ui-monospace,"Cascadia Code","Fira Code",Menlo,Consolas,monospace;
+  font-size:10px;letter-spacing:.8px;text-transform:none;
+}
+body.theme-terminal #hdr .who{font-size:12px;letter-spacing:.5px}
+body.theme-terminal #hdr .who b{color:#7ee787}
+body.theme-terminal #hdr .who b:before{content:"$ ";color:#58a6ff}
+body.theme-terminal #rank:after{
+  content:"_";color:var(--accent);margin-left:2px;
+  animation:termCursor 1.1s steps(2,end) infinite;
+}
+body.theme-terminal #rating{
+  margin-top:7px;font-family:ui-monospace,"Cascadia Code","Fira Code",Menlo,Consolas,monospace;
+  letter-spacing:1.4px;
+}
+body.theme-terminal .bar{margin-top:5px;height:6px;border-radius:3px}
+body.theme-terminal #fill{
+  border-radius:3px;
+  background:linear-gradient(90deg,#238636 0%,#3fb950 50%,#58a6ff 100%);
+  background-size:200% 100%;animation:shimmerGrad 4.5s linear infinite;
+}
+body.theme-terminal #stats{bottom:13px}
+body.theme-terminal .stat{
+  opacity:1;color:var(--ink2);background:#161b22;
+  border:1px solid #30363d;border-radius:6px;padding:2px 10px;
+  font-family:ui-monospace,"Cascadia Code","Fira Code",Menlo,Consolas,monospace;
+  font-size:11px;
+}
+body.theme-terminal .stat b{font-family:"RC700","Roboto Condensed","Arial Narrow",Arial,sans-serif}
+body.theme-terminal #msg{bottom:1px;font-family:ui-monospace,"Cascadia Code","Fira Code",Menlo,Consolas,monospace}
+body.theme-terminal #edgepulse{border-radius:7px}
+
 @keyframes glassSheen{0%,55%{transform:translateX(-45%);opacity:0}65%{opacity:1}88%,100%{transform:translateX(45%);opacity:0}}
 @keyframes glassDot{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
 @keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
@@ -446,6 +525,7 @@ body.theme-chroma #edgepulse{border-radius:9px}
 @keyframes orbBridge{0%,100%{opacity:.45;transform:scaleX(.85)}50%{opacity:1;transform:scaleX(1.05)}}
 @keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @keyframes chromaFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes termCursor{0%,49%{opacity:1}50%,100%{opacity:0}}
 /* the loss number sits at 75% opacity, so the shipped red lands under 4.5:1 on the darker new panels. dark is untouched; the three dark-family themes get a lighter red for that number only. */
 body.theme-mono #last.down,body.theme-tier #last.down,body.theme-quiet #last.down{color:#ff8a96}
 /* frame and no-panel have no panel behind them, so the panel chrome (edge, letterhead line, vignette) is off there.
@@ -523,11 +603,40 @@ body.theme-mono #fill{background:var(--goodDim);animation:none}
 #dim{inset:0;z-index:3;background:var(--dim)}
 #edgepulse{inset:1px;z-index:4;border:2px solid var(--ec,var(--badring));transform:scale(.99)}
 /* the victory / defeat word: the headline moment. arrives, holds a beat, clears. */
-#word{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;will-change:transform,opacity}
-#word b{font-size:62px;line-height:1;font-weight:700;letter-spacing:10px;padding-left:10px;text-transform:uppercase;
+#sparks{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+#sparks i{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;opacity:0;will-change:transform,opacity}
+#sparks i:nth-child(1){--sx:-142px;--sy:-56px;animation-delay:.02s}
+#sparks i:nth-child(2){--sx:-88px;--sy:-68px;animation-delay:.06s;width:3px;height:3px}
+#sparks i:nth-child(3){--sx:96px;--sy:-64px;animation-delay:.03s}
+#sparks i:nth-child(4){--sx:148px;--sy:-46px;animation-delay:.09s;width:3px;height:3px}
+#sparks i:nth-child(5){--sx:-154px;--sy:38px;animation-delay:.08s;width:3px;height:3px}
+#sparks i:nth-child(6){--sx:144px;--sy:44px;animation-delay:.05s}
+#sparks i:nth-child(7){--sx:-46px;--sy:-72px;animation-delay:.11s;width:5px;height:5px;border-radius:1px;transform:rotate(45deg)}
+#sparks i:nth-child(8){--sx:48px;--sy:-70px;animation-delay:.08s;width:5px;height:5px;border-radius:1px;transform:rotate(45deg)}
+#sparks i:nth-child(9){--sx:-118px;--sy:54px;animation-delay:.13s;width:4px;height:4px;border-radius:1px}
+#sparks i:nth-child(10){--sx:116px;--sy:52px;animation-delay:.15s;width:4px;height:4px;border-radius:1px}
+#sparks i:nth-child(11){--sx:-22px;--sy:-74px;animation-delay:.16s;width:3px;height:3px}
+#sparks i:nth-child(12){--sx:24px;--sy:-74px;animation-delay:.18s;width:3px;height:3px}
+#sparks i:nth-child(13){--sx:-165px;--sy:-14px;animation-delay:.12s;width:5px;height:5px}
+#sparks i:nth-child(14){--sx:165px;--sy:-12px;animation-delay:.14s;width:5px;height:5px}
+#crest{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;z-index:5;pointer-events:none;opacity:0;border:1.5px solid var(--good);transform:rotate(45deg) scale(.35);will-change:transform,opacity}
+#crest:after{content:"";position:absolute;inset:8px;border:1px solid currentColor;opacity:.45}
+#word{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none;opacity:0;will-change:transform,opacity}
+#wordband{position:absolute;left:0;right:0;top:50%;height:84px;margin-top:-42px;z-index:-1;pointer-events:none;opacity:0;clip-path:inset(0 50% 0 50%);will-change:clip-path,opacity}
+body.p-strip #wordband{height:76px;margin-top:-38px}
+#word:before,#word:after{content:"";position:absolute;left:18px;right:18px;height:1.5px;opacity:0;transform:scaleX(0);pointer-events:none}
+#word:before{top:calc(50% - 42px)}
+#word:after{top:calc(50% + 42px)}
+body.p-strip #word:before{top:calc(50% - 38px)}
+body.p-strip #word:after{top:calc(50% + 38px)}
+#word b{font-size:60px;line-height:.95;font-weight:700;letter-spacing:10px;padding-left:10px;text-transform:uppercase;
    color:var(--good);text-shadow:0 2px 10px var(--wordshadow),0 0 30px var(--goodglow)}
-.win #word b{color:var(--good);text-shadow:0 2px 10px var(--wordshadow),0 0 30px var(--goodglow)}
+#wordsub{font-style:normal;font-size:10px;font-weight:700;letter-spacing:4.5px;padding-left:4.5px;text-transform:uppercase;opacity:0;color:var(--up);text-shadow:0 1px 6px var(--wordshadow);will-change:transform,opacity}
+.win #word b{color:var(--good);text-shadow:0 2px 10px var(--wordshadow),0 0 32px var(--goodglow)}
 .loss #word b{color:var(--bad);text-shadow:0 2px 10px var(--wordshadow),0 0 30px var(--badglow)}
+.loss #wordsub{color:var(--bad)}
+body.theme-dossier #crest,body.theme-dossier #wordband{display:none}
+body.theme-dossier #wordsub{color:var(--ink2)}
 @keyframes breathe{from{opacity:.5}to{opacity:1}}
 @keyframes scan{0%{transform:translateY(-120%)}70%,100%{transform:translateY(320%)}}
 @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -548,46 +657,75 @@ body.theme-mono #fill{background:var(--goodDim);animation:none}
 
 /* the RR bar has two jobs: it fills on data, and it draws in on load. Keep them on separate elements. */
 body.settled #w,body.settled #rank{animation:none}
-/* win: a green sweep across the card, the numbers pop, the emblem flares. ~1s, then still. */
-.win #sweep{animation:sweep .95s cubic-bezier(.25,.6,.2,1)}
-.win #barflash{animation:barflash .9s ease-out}
-.win #last{animation:popUp .95s cubic-bezier(.2,.8,.2,1)}
-.win #wl{animation:popNum .8s cubic-bezier(.2,.8,.2,1)}
-.win #rrnum{animation:popNum .9s cubic-bezier(.2,.8,.2,1)}
-.win #rank{animation:rankNudge .85s cubic-bezier(.2,.8,.2,1)}
-.win #tile.on img{animation:winEmblem 1s cubic-bezier(.2,.8,.2,1)}
+/* win: a green sweep across the card, crest & banner slice, sparks burst, numbers pop, emblem bounces. ~2s, then still. */
+.win #sweep{animation:sweep 1.15s cubic-bezier(.25,.6,.2,1)}
+.win #burst{animation:winBurst 1.25s cubic-bezier(.15,.7,.2,1)}
+.win #crest{color:var(--good);border-color:var(--good);box-shadow:0 0 22px var(--goodglow),inset 0 0 14px var(--goodglow);animation:crestWin 1.85s cubic-bezier(.16,.88,.24,1) both}
+.win #wordband{background:linear-gradient(90deg,transparent 0%,rgba(10,36,28,.88) 18%,rgba(16,58,44,.94) 50%,rgba(10,36,28,.88) 82%,transparent 100%);animation:bandReveal 1.95s cubic-bezier(.16,.9,.24,1) both}
+.win #barflash{animation:barflash 1s ease-out}
+.win .bar{animation:winBarGlow 1.2s ease-out}
+.win #last{animation:popUp 1s cubic-bezier(.2,.8,.2,1)}
+.win #wl{animation:popNum .9s cubic-bezier(.2,.8,.2,1)}
+.win #rrnum{animation:popNum .95s cubic-bezier(.2,.8,.2,1)}
+.win #rank{animation:rankNudge .9s cubic-bezier(.2,.8,.2,1)}
+.win #tile.on img{animation:winEmblem 1.1s cubic-bezier(.2,.8,.2,1)}
 body.theme-arcade.win #tile.on img{animation:arcadeBob 1.1s steps(4,end) infinite}
-.win #flare{animation:flare .95s ease-out}
-.win #edgepulse{--ec:var(--goodring);animation:edgepulse .95s ease-out}
+.win #flare{animation:flare 1.1s ease-out}
+.win #edgepulse{--ec:var(--goodring);animation:edgepulse 1.15s ease-out}
+.win #sparks i{background:var(--good);color:var(--good);box-shadow:0 0 8px var(--good);animation:winSpark 1.3s cubic-bezier(.16,.84,.28,1) both}
+.win #sparks i:nth-child(even){background:var(--up);color:var(--up);box-shadow:0 0 8px var(--up)}
+.win #word:before,.win #word:after{background:linear-gradient(90deg,transparent,var(--good) 24%,var(--up) 50%,var(--good) 76%,transparent);box-shadow:0 0 12px var(--goodglow);animation:wordLine 1.95s cubic-bezier(.2,.85,.25,1) both}
 /* the word carries the moment: the card dims behind it and the sweep and ring stay quiet underneath */
-.win #dim,.loss #dim{animation:dimWord 1.5s ease-out}
-.win #word,.loss #word{animation:wordHit 1.5s cubic-bezier(.2,.9,.25,1)}
+.win #dim,.loss #dim{animation:dimWord 2.05s ease-out}
+.win #word{animation:wordHitWin 2.05s cubic-bezier(.16,.9,.24,1)}
+.win #word b{animation:winWordText 2.05s cubic-bezier(.16,.9,.24,1)}
+.win #wordsub,.loss #wordsub{animation:wordSubIn 2.05s cubic-bezier(.2,.85,.25,1) both}
+.loss #crest{color:var(--bad);border-color:var(--bad);box-shadow:0 0 20px var(--badglow);animation:crestLoss 1.75s cubic-bezier(.2,.85,.25,1) both}
+.loss #wordband{background:linear-gradient(90deg,transparent 0%,rgba(38,10,16,.88) 18%,rgba(58,14,22,.94) 50%,rgba(38,10,16,.88) 82%,transparent 100%);animation:bandReveal 1.95s cubic-bezier(.2,.85,.25,1) both}
+.loss #word{animation:wordHitLoss 2.05s cubic-bezier(.2,.85,.25,1)}
+.loss #word b{animation:lossWordText 2.05s linear}
+.loss #word:before,.loss #word:after{background:linear-gradient(90deg,transparent,var(--bad) 22%,var(--bad) 78%,transparent);box-shadow:0 0 10px var(--badglow);animation:wordLine 1.85s cubic-bezier(.2,.85,.25,1) both}
 @keyframes barsPulse{0%,100%{opacity:.85}50%{opacity:1}}
 @keyframes emblemBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
-@keyframes barflash{0%{opacity:0}18%{opacity:.12}100%{opacity:0}}
-@keyframes redflash{0%{opacity:0}18%{opacity:.48}100%{opacity:0}}
-@keyframes rankNudge{0%,100%{transform:translateY(0)}25%{transform:translateY(-1.5px)}}
-@keyframes winEmblem{0%,100%{transform:scale(1)}28%{transform:scale(1.09)}65%{transform:scale(.99)}}
-@keyframes lossEmblem{0%,100%{transform:scale(1);opacity:1}22%{transform:scale(.93);opacity:.72}}
+@keyframes barflash{0%{opacity:0}18%{opacity:.14}100%{opacity:0}}
+@keyframes redflash{0%{opacity:0}14%{opacity:.68}42%{opacity:.3}100%{opacity:0}}
+@keyframes winBarGlow{0%,100%{filter:brightness(1)}25%{filter:brightness(1.42) drop-shadow(0 0 6px var(--goodglow))}}
+@keyframes lossBarDim{0%,100%{filter:none}20%{filter:saturate(.32) brightness(.7)}}
+@keyframes winBurst{0%{opacity:0;transform:scale(.4)}24%{opacity:.65}100%{opacity:0;transform:scale(2.1)}}
+@keyframes crestWin{0%{opacity:0;transform:rotate(0deg) scale(.3)}18%{opacity:.75;transform:rotate(45deg) scale(1.05)}65%{opacity:.45;transform:rotate(45deg) scale(1)}100%{opacity:0;transform:rotate(90deg) scale(1.25)}}
+@keyframes crestLoss{0%{opacity:0;transform:rotate(45deg) scale(1.3)}14%{opacity:.65;transform:rotate(42deg) scale(1)}22%{opacity:.55;transform:rotate(47deg) scale(1)}65%{opacity:.35;transform:rotate(45deg) scale(.96)}100%{opacity:0;transform:rotate(45deg) scale(.85)}}
+@keyframes bandReveal{0%{opacity:0;clip-path:inset(0 50% 0 50%)}15%{opacity:1;clip-path:inset(0 0 0 0)}72%{opacity:1;clip-path:inset(0 0 0 0)}92%,100%{opacity:0;clip-path:inset(0 12% 0 12%)}}
+@keyframes wordSubIn{0%,10%{opacity:0;transform:translateY(6px)}22%,70%{opacity:.95;transform:translateY(0)}90%,100%{opacity:0;transform:translateY(-3px)}}
+@keyframes winSpark{0%{opacity:0;transform:translate(0,0) scale(.3)}16%{opacity:1;transform:translate(calc(var(--sx) * .45),calc(var(--sy) * .45)) scale(1.2)}100%{opacity:0;transform:translate(var(--sx),calc(var(--sy) - 20px)) scale(.2)}}
+@keyframes lossSpark{0%{opacity:0;transform:translate(0,0) scale(.5) rotate(0deg)}15%{opacity:.85;transform:translate(calc(var(--sx) * .35),calc(var(--sy) * .2)) scale(1) rotate(35deg)}100%{opacity:0;transform:translate(calc(var(--sx) * .65),calc(var(--sy) * .25 + 48px)) scale(.25) rotate(120deg)}}
+@keyframes wordLine{0%{opacity:0;transform:scaleX(0)}15%{opacity:.9;transform:scaleX(1)}72%{opacity:.6;transform:scaleX(1)}94%,100%{opacity:0;transform:scaleX(.82)}}
+@keyframes rankNudge{0%,100%{transform:translateY(0)}25%{transform:translateY(-2px)}}
+@keyframes winEmblem{0%,100%{transform:scale(1) rotate(0deg)}26%{transform:scale(1.12) rotate(-3deg)}56%{transform:scale(.98) rotate(1deg)}}
+@keyframes lossEmblem{0%,100%{transform:scale(1) translateY(0);opacity:1}22%{transform:scale(.90) translateY(2px);opacity:.65}}
 @keyframes rankPromote{0%{opacity:0;transform:translateY(6px) scale(.97)}35%{opacity:1;transform:translateY(-1px) scale(1.01)}100%{opacity:1;transform:none}}
 @keyframes emblemPromote{0%{transform:scale(.78);opacity:.6}42%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes wordHit{0%{opacity:0;transform:scale(1.30)}15%{opacity:1;transform:scale(1)}66%{opacity:1;transform:scale(1)}86%{opacity:0;transform:scale(1.05) translateY(-5px)}100%{opacity:0;transform:scale(1.05) translateY(-5px)}}
-@keyframes dimWord{0%{opacity:0}15%{opacity:.85}66%{opacity:.85}86%{opacity:0}100%{opacity:0}}
+@keyframes wordHitWin{0%{opacity:0;transform:scale(1.42)}13%{opacity:1;transform:scale(.96)}22%{opacity:1;transform:scale(1.01)}72%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(1.05) translateY(-6px)}}
+@keyframes winWordText{0%{letter-spacing:20px;padding-left:20px;filter:brightness(1.45)}16%{letter-spacing:9px;padding-left:9px;filter:brightness(1.2)}42%{letter-spacing:10px;padding-left:10px;filter:brightness(1.08)}70%{letter-spacing:10.5px;padding-left:10.5px;filter:brightness(1.15)}100%{letter-spacing:11.5px;padding-left:11.5px;filter:brightness(1)}}
+@keyframes wordHitLoss{0%{opacity:0;transform:scale(1.36)}11%{opacity:1;transform:translate(-4px,1.5px) scale(1)}15%{opacity:1;transform:translate(3.5px,-1.5px) scale(1)}19%{opacity:1;transform:translate(-2px,0) scale(1)}24%,70%{opacity:1;transform:none}90%,100%{opacity:0;transform:translateY(5px) scale(.96)}}
+@keyframes lossWordText{0%,16%{text-shadow:-4px 0 rgba(255,60,90,.9),4px 0 rgba(90,220,255,.6),0 2px 10px var(--wordshadow)}24%,100%{text-shadow:0 2px 10px var(--wordshadow),0 0 30px var(--badglow)}}
+@keyframes dimWord{0%{opacity:0}12%{opacity:.85}72%{opacity:.85}92%,100%{opacity:0}}
 @keyframes sweep{0%{opacity:0;transform:translateX(-110%)}12%{opacity:1}70%{opacity:.7}100%{opacity:0;transform:translateX(110%)}}
-@keyframes popUp{0%{transform:scale(.62);opacity:0}22%{transform:scale(1.04);opacity:1}45%,100%{transform:scale(1);opacity:1}}
-@keyframes popNum{0%{transform:scale(.8);opacity:.35}35%{transform:scale(1.07);opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes flare{0%{opacity:0;transform:scale(.62)}18%{opacity:.95}100%{opacity:0;transform:scale(1.45)}}
-@keyframes edgepulse{0%{opacity:0;transform:scale(.99)}16%{opacity:.9}100%{opacity:0;transform:scale(1.006)}}
-/* loss: the card dims and shakes, a red ring pulses round the edges, the change drops in red. ~1s. */
-.loss #w{animation:shake .8s cubic-bezier(.36,.07,.19,.97)}
-.loss #redflash{animation:redflash 1s ease-out}
-.loss #edgepulse{animation:edgepulse 1s ease-out}
+@keyframes popUp{0%{transform:scale(.62);opacity:0}22%{transform:scale(1.06);opacity:1}45%,100%{transform:scale(1);opacity:1}}
+@keyframes popNum{0%{transform:scale(.8);opacity:.35}35%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes flare{0%{opacity:0;transform:scale(.62)}18%{opacity:.95}100%{opacity:0;transform:scale(1.5)}}
+@keyframes edgepulse{0%{opacity:0;transform:scale(.99)}16%{opacity:.95}100%{opacity:0;transform:scale(1.006)}}
+/* loss: the card dims and shakes, a red ring pulses round the edges, the change drops in red. ~1.8s. */
+.loss #w{animation:shake .85s cubic-bezier(.36,.07,.19,.97)}
+.loss #redflash{animation:redflash 1.15s ease-out}
+.loss #edgepulse{animation:edgepulse 1.1s ease-out}
+.loss .bar{animation:lossBarDim 1.1s ease-out}
+.loss #sparks i{background:var(--bad);color:var(--bad);box-shadow:0 0 6px var(--bad);border-radius:1px;animation:lossSpark 1.05s cubic-bezier(.32,.08,.55,1) both}
 .loss #last{animation:popDrop .95s cubic-bezier(.4,0,.6,1)}
 .loss #rrnum{animation:popDrop .95s cubic-bezier(.4,0,.6,1)}
 .loss #wl{animation:popDrop .85s cubic-bezier(.4,0,.6,1)}
 .loss #tile.on img{animation:lossEmblem .95s ease-out}
 body.theme-arcade.loss #tile.on img{animation:arcadeBob 2.4s steps(4,end) infinite}
-@keyframes shake{0%,100%{transform:translateX(0)}10%{transform:translateX(-5px)}22%{transform:translateX(4px)}34%{transform:translateX(-3px)}46%{transform:translateX(2px)}58%{transform:translateX(-1px)}70%,100%{transform:translateX(0)}}
+@keyframes shake{0%,100%{transform:translateX(0) rotate(0deg)}10%{transform:translateX(-6px) rotate(-.5deg)}22%{transform:translateX(5px) rotate(.4deg)}34%{transform:translateX(-4px) rotate(-.3deg)}46%{transform:translateX(2.5px) rotate(.2deg)}58%{transform:translateX(-1px) rotate(0deg)}70%,100%{transform:translateX(0) rotate(0deg)}}
 @keyframes popDrop{0%{transform:translateY(-4px) scale(.85);opacity:.15}24%{transform:none;opacity:1}100%{transform:none;opacity:1}}
 /* tier change */
 .tier #burst{animation:burst 1.5s cubic-bezier(.15,.7,.2,1) forwards}
@@ -625,6 +763,8 @@ body.p-strip.theme-orb #body{left:102px;top:14px;padding:7px 14px 9px}
 body.p-strip.theme-orb #hdr{margin-top:0}
 body.p-strip.theme-orb #rating{margin-top:5px}
 body.p-strip.theme-orb .bar{margin-top:5px}
+body.p-strip.theme-terminal #tile{top:24px}
+body.p-strip.theme-terminal #hdr{margin-top:24px}
 body.p-frame #w{background:transparent;border:1px solid var(--accentline)}
 body.p-frame #w:after{display:none}
 body.p-frame .stat{background:var(--scrim)}
@@ -635,6 +775,8 @@ body.p-frame.theme-glass #w,body.no-panel.theme-glass #w{backdrop-filter:none;-w
 body.p-frame.theme-orb #body,body.no-panel.theme-orb #body{background:transparent;border-color:transparent;box-shadow:none}
 body.no-panel.theme-arcade #w{border:0}
 body.no-panel.theme-ribbon #w{border-left:0}
+body.no-panel.theme-terminal #w{border:0}
+body.no-panel.theme-orb #w{border:0}
 /* frame and no-panel have no card behind them. The default keeps exactly the look it had; the other
    themes carry a halo so their text still reads over whatever the game is doing behind it. */
 body.p-frame #w,body.no-panel #w{--halo:none}
@@ -648,7 +790,8 @@ body.p-frame.theme-hud #w,body.no-panel.theme-hud #w,
 body.p-frame.theme-arcade #w,body.no-panel.theme-arcade #w,
 body.p-frame.theme-ribbon #w,body.no-panel.theme-ribbon #w,
 body.p-frame.theme-orb #w,body.no-panel.theme-orb #w,
-body.p-frame.theme-chroma #w,body.no-panel.theme-chroma #w{--halo:0 1px 3px rgba(2,7,12,.9),0 0 10px rgba(2,7,12,.8)}
+body.p-frame.theme-chroma #w,body.no-panel.theme-chroma #w,
+body.p-frame.theme-terminal #w,body.no-panel.theme-terminal #w{--halo:0 1px 3px rgba(2,7,12,.9),0 0 10px rgba(2,7,12,.8)}
 body.p-frame #rank,body.p-frame #hdr,body.p-frame #rating,body.p-frame #rval,body.p-frame .stat,
 body.no-panel #rank,body.no-panel #hdr,body.no-panel #rating,body.no-panel #rval,body.no-panel .stat{text-shadow:var(--halo)}
 /* setup panel, shown only when there is no Riot ID yet or with ?setup=1 */
@@ -675,7 +818,7 @@ body.no-panel #rank,body.no-panel #hdr,body.no-panel #rating,body.no-panel #rval
   <div class="st" id="s-st"></div>
 </div>
 <div id="wrap"><div id="w">
-  <div id="glow"></div><div id="wash"></div><div id="redflash"></div><div id="barflash"></div><div id="burst"></div><div id="sweep"></div><div id="flare"></div><div id="dim"></div><div id="edgepulse"></div><div id="word"><b id="wordtxt"></b></div>
+  <div id="glow"></div><div id="wash"></div><div id="redflash"></div><div id="barflash"></div><div id="burst"></div><div id="sweep"></div><div id="flare"></div><div id="dim"></div><div id="edgepulse"></div><div id="crest"></div><div id="sparks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="word"><span id="wordband"></span><b id="wordtxt"></b><em id="wordsub"></em></div>
   <span class="acc tl"><svg width="60" height="60" viewBox="0 0 60 60"><path d="M0 50 L0 12 L12 0 L54 0" fill="none" stroke="#ff4655" stroke-width="2.5"/></svg></span>
   <span class="acc br"><svg width="60" height="60" viewBox="0 0 60 60"><path d="M60 28 L60 46 L46 60 L14 60" fill="none" stroke="#ff4655" stroke-width="2.5"/></svg></span>
   <svg id="frame" viewBox="0 0 400 182" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M1.5 13 L13 1.5 L398.5 1.5 L398.5 166.5 L384.5 180.5 L1.5 180.5 Z"/></svg>
@@ -715,7 +858,7 @@ let PRESET=String(pick("preset","card"));
 let SCALE=Math.min(1.6,Math.max(0.5,parseFloat(pick("scale",1))||1));
 let OPACITY=Math.min(1,Math.max(0.2,parseFloat(pick("opacity",1))||1));
 let PANEL=String(pick("panel","on"))!=="off";
-const THEMES=["dark","light","mono","tier","quiet","glass","hud","arcade","ribbon","dossier","orb","chroma"];
+const THEMES=["dark","light","mono","tier","quiet","glass","hud","arcade","ribbon","dossier","orb","chroma","terminal"];
 let THEME=String(pick("theme","dark"));if(THEMES.indexOf(THEME)<0)THEME="dark";
 const RESET=Q.get("reset")==="1";
 const STORE="rank-"+NAME+TAG;
@@ -780,8 +923,10 @@ function countTo(el,from,to){
 }
 function fire(cls,ms){
   const b=document.body;
-  const wt=$("wordtxt");
+  const wt=$("wordtxt"), ws=$("wordsub"), lv=$("last");
+  const delta=lv?(lv.textContent||"").trim():"";
   if(wt)wt.textContent=cls==="win"?"VICTORY":cls==="loss"?"DEFEAT":"";
+  if(ws)ws.textContent=cls==="win"?(delta.startsWith("+")?delta+" RR \u00b7 MATCH WON":"MATCH WON"):cls==="loss"?(delta.startsWith("-")?delta+" RR \u00b7 MATCH LOST":"MATCH LOST"):"";
   b.classList.add("settled");
   b.classList.remove("win","loss","tier");void b.offsetWidth;b.classList.add(cls);
   clearTimeout(fire._t);
@@ -860,8 +1005,8 @@ function show(c,peak,acct){
       const up=c.elo>prevElo;
       hdrWord(up?"RANK UP":"RANK DOWN",2600);
       fire("tier",1600);
-    } else if(d>0){fire("win",1650)}
-    else if(d<0){fire("loss",1650)}
+    } else if(d>0){fire("win",2100)}
+    else if(d<0){fire("loss",2100)}
   }
   const fromRR=prevElo!==null&&prevTier===tier?Math.max(0,Math.min(100,c.rr-d)):c.rr;
   s.elo=c.elo;s.tier=tier;s.time=Date.now();
@@ -925,12 +1070,12 @@ function fireDemo(name){
   if(name==="win"){
     $("last").textContent="+19";$("last").className="up";
 $("wl").textContent="2 / 1";
-    fire("win",1650);return
+    fire("win",2100);return
   }
   if(name==="loss"){
     $("last").textContent="-14";$("last").className="down";
 $("wl").textContent="1 / 2";
-    fire("loss",1650);return
+    fire("loss",2100);return
   }
   if(name==="tier"){
     const rank=$("rank"),txt=rank.textContent,size=rank.style.fontSize;
@@ -972,7 +1117,7 @@ if(TEST){
     setTimeout(()=>{
       if(TEST!=="none")fireDemo(TEST);
       setTimeout(()=>{
-        const els=[$("burst"),$("wash"),$("redflash"),$("barflash"),$("last"),$("sweep"),$("flare"),$("dim"),$("edgepulse"),$("word"),$("wl"),$("peak"),$("rrnum"),$("rank"),$("emblemimg"),$("w")];
+        const els=[$("burst"),$("wash"),$("redflash"),$("barflash"),$("last"),$("sweep"),$("flare"),$("dim"),$("edgepulse"),$("crest"),$("word"),$("wordband"),document.querySelector("#word b"),$("wordsub"),$("wl"),$("peak"),$("rrnum"),$("rank"),$("emblemimg"),$("w"),...document.querySelectorAll("#sparks i")];
         els.forEach(el=>{if(el){el.style.animationDelay=-AT+"s";el.style.animationPlayState="paused"}});
       },60);
     },TEST==="none"?200:300);
