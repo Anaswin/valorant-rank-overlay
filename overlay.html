@@ -638,6 +638,8 @@ body.p-strip #word:after{top:calc(50% + 38px)}
 .loss #wordsub{color:var(--bad)}
 body.theme-dossier #crest,body.theme-dossier #wordband{display:none}
 body.theme-dossier #wordsub{color:var(--ink2)}
+/* light: the banner band is the same dark slice as the other themes, so the subtitle has to be light on it to read */
+body.theme-light #wordsub{color:#f2fff8}
 @keyframes breathe{from{opacity:.5}to{opacity:1}}
 @keyframes scan{0%{transform:translateY(-120%)}70%,100%{transform:translateY(320%)}}
 @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
