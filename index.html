@@ -245,9 +245,16 @@ function overlayURL(c){
 function demoURL(c){
   const u=new URL("overlay.html",location.href);
   u.search=new URLSearchParams({
-    demo:"1",preset:c.preset,theme:c.theme,scale:String(c.scale),opacity:String(c.opacity),panel:c.panel
+    demo:"1",cue:"1",preset:c.preset,theme:c.theme,scale:String(c.scale),opacity:String(c.opacity),panel:c.panel
   }).toString();
   stamp(u);
+  return u.toString();
+}
+/* the preview frame is the OBS page plus cue=1, which plays the win and loss there.
+   cue stays out of overlayURL, so the address copied for OBS never animates on its own. */
+function previewURL(c){
+  const u=new URL(overlayURL(c));
+  u.searchParams.set("cue","1");
   return u.toString();
 }
 function sizeFor(c){
@@ -279,7 +286,7 @@ function loadPreview(force){
   const c=read(), s=sig(c);
   if(!force&&s===loadedSig)return;
   loadedSig=s;
-  $("pv").src=(c.name&&c.tag&&c.key)?overlayURL(c):demoURL(c);
+  $("pv").src=(c.name&&c.tag&&c.key)?previewURL(c):demoURL(c);
 }
 function liveLook(){
   const c=read(), f=$("pv");

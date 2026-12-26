@@ -265,7 +265,6 @@ body.no-panel #rank,body.no-panel #hdr,body.no-panel #rating,body.no-panel #rval
 #setup button{margin-top:10px;background:#96f3bb;color:#08121a;border:0;font:inherit;font-weight:700;padding:7px 14px;cursor:pointer}
 #setup .st{font-size:12px;color:#ffb3bb;margin-top:6px;min-height:1em}
 
-*{animation:none!important;transition:none!important}
 #hdr{position:absolute!important;left:-110px!important;right:0!important;top:12px!important;width:auto!important;margin:0!important;gap:0!important}
 body.theme-terminal #hdr{top:20px!important}
 body.theme-orb #hdr{top:2px!important}
@@ -521,14 +520,12 @@ function show(c,peak,acct){
   const prevElo=s.elo, prevTier=s.tier;
   const changed = prevElo!==null && c.elo!==prevElo;
   const d=c.last_change;
+  let cue=null;
   if(changed){
     s.net+=d; if(d>0)s.w++; if(d<0)s.l++;
-    if(prevTier && prevTier!==tier){          /* tier change is the loud one */
-      const up=c.elo>prevElo;
-      hdrWord(up?"RANK UP":"RANK DOWN",2600);
-      fire("tier",1600);
-    } else if(d>0){fire("win",1650)}
-    else if(d<0){fire("loss",1650)}
+    if(prevTier && prevTier!==tier)cue=c.elo>prevElo?"up":"down";   /* tier change is the loud one */
+    else if(d>0)cue="win";
+    else if(d<0)cue="loss";
   }
   const fromRR=prevElo!==null&&prevTier===tier?Math.max(0,Math.min(100,c.rr-d)):c.rr;
   s.elo=c.elo;s.tier=tier;s.time=Date.now();
@@ -542,6 +539,10 @@ function show(c,peak,acct){
   lv.className=c.last_change>0?"up":c.last_change<0?"down":"";
   $("wl").textContent=s.w+" / "+s.l;
   $("wl").className="";
+  /* the cue runs after the numbers are painted, so the subtitle names this game's RR change */
+  if(cue==="up"||cue==="down"){hdrWord(cue==="up"?"RANK UP":"RANK DOWN",2600);fire("tier",1600)}
+  else if(cue==="win")fire("win",1650);
+  else if(cue==="loss")fire("loss",1650);
   lastData=c;
 }
 function errText(st){
