@@ -1178,9 +1178,9 @@ if(!TEST){
 if(!TEST&&Q.get("cue")==="1"){
   let flip=0;
   const cue=()=>{
-    const t=($("last").textContent||"").trim();
-    if(!t||t==="0"){fireDemo(flip++%2?"loss":"win")}      /* no numbers on the card yet: play the sample change */
-    else fire(t.charAt(0)==="-"? "loss":"win",2100);      /* real numbers on the card: keep them, animate the card */
+    const t=($("last").textContent||"").trim(), loss=flip++%2===1;
+    if(!t||t==="0")fireDemo(loss?"loss":"win")        /* no numbers on the card yet: play the sample change */
+    else fire(loss?"loss":"win",2100);                /* real numbers on the card: keep them, animate the card */
   };
   setTimeout(()=>{cue();setInterval(cue,5200)},1600);
 }
